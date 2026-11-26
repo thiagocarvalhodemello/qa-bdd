@@ -1,0 +1,239 @@
+
+##### FLUXO MOBILE #################################
+
+- Acesso o app LinxMobile
+- Seleciono um **Operador de Vendas**
+- Insiro a __senha(pin)__ e confirmo em {OK}blue
+_________________________________________________________
+
+###FLUXO Pré-Antendimento#########################
+- Entro no menu de {Pré-Atendimento}blue
+- Seleciono um pedido na __Lista de Pedidos__ 
+- ? Clico em {confirmar}Blue
+- ? Clico em {Sim}blue para recuperar atendimento
+#######>>>PULAR PARA O FLUXO DO CARRINHO<<<#######
+_________________________________________________________
+
+###### FLUXO DEVOLUCÃO: ###############################
+- Entro no menu de {Devolução}blue                       
+- ? __leio__ a etiqueta com a câmera                     
+- ou clico no icone de __lupa__ e __digito__ o SKU       
+- ? Clico em {Enviar para devolução}Blue                 
+- Insiro o valor e clico em {Alterar preço na troca}blue 
+- ? Clico no icone {<->}blue para enviar ao carrinho     
+- ? Clico em {Gerar Vale}blue                            
+- ? Seleciono {Devolução em Vale Omni}blue               
+- ? clico em {Confimar}green                             
+- ? É exibido a {Pagamento Finalizado!}green             
+- Clico Imprimir para gerar o cupom fiscal               
+- ? Exibo para validar os dados da nota Fiscal           
+________________________________________________________ 
+
+#### FLUXO IDENTIFICAÇÃO CLIENTE:##################
+- Acesso o menu de {Cliente}blue
+- Busco por **Nome** ou **CPF** do {Cliente}red
+- Associo o cliente ao __carrinho de compras__
+_________________________________________________________
+
+- Acesso o menu de {Produtos}blue
+_________________________________________________________
+
+#### FLUXO DE PRODUTOS ################################
+### FLUXO PRODUTO SHOWROOMING:###################        
+- Clico em {Pesquisar estoque virtual}blue               
+- Seleciono a **+**__Quantidade__**-**                   
+- ? Seleciono endereço clico em __Ok__                   
+- ? Seleciono modalidade de Frete (STD, SEDEX, PAC..)    
+- Clico {Adicionar ao carrinho}blue                      
+- ? Exibe mensagem {Item Adicionado ao carrinho}blue     
+________________________________________________________
+
+### FLUXO PRODUTO:################################       
+- No campo __código de barras__                        
+- ? __Lêio__ a etiqueta com a câmera ou __digito__ o SKU   
+- Clico em {enviar ao carrinho}blue                    
+- No canto superior direito clico no {Carrinho}blue    
+- ? Exibe mensagem {Item Adicionado ao carrinho}blue     
+_________________________________________________________
+
+######## FLUXO CARRINHO #############################
+### FLUXO DESCONTO VENDA:########################     
+- Clico no botão {Desconto}blue                       
+- ? Insiro o valor do **Desconto/Acréscimo**          
+- Seleciono o __Motivo de desconto__                  
+- Clico em {Aplicar desconto}blue                     
+- Seleciono a **Gerente**                             
+- Insiro a __senha(pin)__ da gerente                  
+- Clico {Confirmar}blue                               
+- ? Exibe o desconto da venda                         
+_________________________________________________________
+
+###FLUXO DESCONTO ITEM:#########################      
+- Clico **+** para expandir detalhes do produto       
+- Arrasto o item para esquerda para exibir as opções  
+- clico no **$**                                      
+- ? Insiro o valor do **Desconto/Acréscimo**          
+- Seleciono o __Motivo de desconto__                  
+- Clico em {Aplicar desconto}blue                     
+- Seleciono a **Gerente**                             
+- Insiro a __senha(pin)__ da gerente                  
+- Clico {Confirmar}blue                               
+- ? Exibe o desconto do item no produto               
+_________________________________________________________
+
+###FLUXO TICKET PRESENTE:#########################    
+- Clico **+** para expandir detalhes do produto       
+- Arrasto o item para esquerda para exibir as opções  
+- clico no __Icone de embalagem %__                   
+- ? Clico em **+** para quantidade de ticket presente 
+- clico em __Sim__                                    
+ 													 
+_________________________________________________________
+
+### Envio para o Caixa:#########################      
+- Clico em {Enviar Caixa}blue                         
+- ? Insiro a mensagem e clico em visto **v**          
+- ? exibe {pedido enviado com sucesso!}green          
+_________________________________________________________
+
+- ? Clico no botão {Pagar}blue                      
+______________________________________________________
+
+######## MENSAGEM VINCULAR CLIENT EMISSÂO NFC-e #########
+- ? Exibe mensagem {Valor ... é obrigatório vincular cliente!}
+													  
+_###### DESCONTO CASHBACK: ####################_
+|- ? Exibe {Desconto aplicado com sucesso.}green|
+_________________________________________________________
+
+###### FLUXO PAGAMENTO: ########################
+- ? Seleciono a forma de pagamento __**Dinheiro**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+- ? Clico em {Confimar)blue para finalizar a venda
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**POS Manual**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+- ? Clico em Confimar para finalizar a venda
+- ? **Abre modal POS MANUAL** 
+- Seleciono []Crédito []Débito []PIX
+- Seleciono administradora do cartão
+- ? Insiro o NSU, Nº Aprov cartão e Valor Pago
+- Clico em {OK}blue
+######### <<PULAR FLUXO EMISSÃO DE NOTA>> ###########
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**Débito TEF**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+- ? Clico em {Confimar}blue para finalizar a venda
+- ? E comunica o servidor Sitef
+- Seleciona o tipo de cartão {Magnetico/Chip}blue
+- ? Exibe mensagem pinpad {Aproxime,Insira ou passe 
+o cartão na leitora}red
+- ? Exibe mensagem {Débito selecionado}blue
+- Digite a senha no Pinpad móvel
+- ? Exibe mensagem {Retire o cartão da leitora}blue
+- ? Exibe mensagem {Transação concluida!}green
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**Crédito TEF**__ 
+- Insiro o valor a pagar                               
+- Seleciono **Á vista, Parcelado Loja, Parcelado ADM** 
+_________________________________________________________
+
+####### PARCELAMENTO ###############################   
+- ? insiro numero de parcelas                          
+- Clico {Confirmar}blue                                
+- Clico em {Adicionar}blue                             
+_________________________________________________________
+
+- ? Clico em Confimar para finalizar a venda           
+- ? Comunica-se ao servidor Sitef                        
+- Seleciona o tipo de cartão {Magnetico/Chip}blue      
+- ? Exibe mensagem pinpad {Aproxime,Insira ou passe    
+o cartão na leitora}red                                
+- ? Exibe mensagem {Débito selecionado}blue            
+- Digite a senha no Pinpad móvel                       
+- ? Exibe mensagem {Retire o cartão da leitora}blue    
+- ? Exibe mensagem {Transação concluida!}green         
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**Linx Gift Card**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+- ? Clico em {Confimar}blue para finalizar a venda
+- ? Abre Modal de dados do cartão
+- Insiro o __numero do cartão__ e __Senha__
+- Clico em {Confirmar}blue
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**QR Linx**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+- ? Clico em {Confimar}blue para gerar o QRcode
+- ? Abre a tela do QR Linx para leitura 
+- Faço a leitura do Qr exibido
+_________________________________________________________
+
+- ? Seleciono a forma de pagamento __**Vale Troca**__
+- Insiro o valor a pagar, clico em {Adicionar}blue
+
+##### MENSAGEM CASHBACK ##########################
+- ? Desconto Cashback recalculado. por favor
+confime os valores
+- Clico em {Ok}blue
+_________________________________________________________
+
+- ? Clico em {Confimar}blue para finalizar a venda
+_________________________________________________________
+
+##### MENSAGEM CASHBACK ##########################
+- ? É exibido a mensagem {pontos emitido com sucesso!}green
+_________________________________________________________
+
+- ? É exibido a mensagem {Cashback cancelado com sucesso!}green
+_________________________________________________________
+
+###### FLUXO EMISSÃO DE NOTA:#####################
+- ? É exibido a mensagem {Pagamento Finalizado!}green
+- Clico Imprimir para emitir nota fiscal
+- ? Exibo para validar os dados da nota Fiscal
+_________________________________________________________
+
+#### FLUXO CANCELAMENTO:##################
+- Acesso o menu de {Atendimentos concluídos}blue
+- Localizo o atendimento concluído e clico no botão {**+**}red
+- ? Sobre o atendimento escolhido pressiono e arrasto para a {<-}blue __esquerda__
+- Nos icones que são exibidos clico em {**X**}red
+- ? Seleciono um motivo do cancelamento
+- Clico {Confirmar}blue
+- Seleciono a **Gerente**                             
+- Insiro a __Senha__ da gerente                  
+- Clico {Confirmar}blue  
+_________________________________________________________
+
+- ? Exibe mensagem {CANCELAR PAGAMENTO}red
+- Clico {Confirmar}blue
+- Seleciono o Tipo de Cancelamento ( Débito/Crédito )
+- Clico em {confiramr}blue
+- Digito o valor da Transação (em Reais)
+- Clico em {confiramr}blue
+- Digito a Data da Transação
+- Clico em {confiramr}blue
+- Digito o Numero do Documento a Ser Cancelado
+- Clico em {confiramr}blue
+- ? Comunica-se ao servidor Sitef                        
+- Seleciona o tipo de cartão {Magnetico/Chip}blue      
+- ? Exibe mensagem pinpad {Aproxime,Insira ou passe    
+o cartão na leitora}red                                
+- ? Exibe mensagem {Débito selecionado}blue            
+- Digite a senha no Pinpad móvel                       
+- ? Exibe mensagem {Retire o cartão da leitora}blue    
+- ? Exibe mensagem {Transação concluida!}green     
+________________________________________________________
+
+- ? Exibe mensagem {vale troca estornado}red 
+_________________________________________________________
+
+- ? Exibe mensagem {Givex estornado}red 
+
+- ? O Atendimento deve mudar para um Background Vermelho
+- ? Exibe mensagem {Cancelado}red  

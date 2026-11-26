@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portal QA – Gerador de Cenários | ThiagoCM QA Engineer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--bd:#d9dee8;--pri:#0b5cff;--ok:#12a150;--txt:#1d2433;--mut:#6b7488}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:#101828;color:#fff;padding:12px 18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+header h1{grid-column:1;font-size:17px;margin:0;text-align:left}
+header .sub{grid-column:2;font-size:13px;color:#cbd5e1;text-align:center;white-space:nowrap}
+header .acts{grid-column:3;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:1050px){header{grid-template-columns:1fr;justify-items:center}header h1,header .sub,header .acts{grid-column:1;text-align:center;justify-content:center}}
+button{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:6px 11px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--pri)}button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+button.g{background:var(--ok);color:#fff;border-color:var(--ok)}button.s{padding:2px 7px;font-size:12px}
+main{display:grid;grid-template-columns:220px minmax(380px,1fr) minmax(380px,1fr);gap:12px;padding:12px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}
+input,select,textarea{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;font:inherit}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:none}
+.sc{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.sc.on{border-color:var(--pri);background:#eaf1ff}
+.blk{border:1px solid var(--bd);border-radius:6px;margin-bottom:6px}
+.blk>.h{display:flex;gap:4px;align-items:center;padding:5px 8px;background:#f0f3f9;cursor:pointer}
+.blk>.h b{flex:1}.blk .b{padding:6px 8px;display:none}.blk.open .b{display:block}
+.st{display:flex;gap:6px;font-size:13px;align-items:flex-start}.st input{width:auto;margin-top:3px}
+.st.E span{color:#0a7a3a}.tag{font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;background:#e1e6f0;color:var(--mut)}
+.tag.E{background:#d9f3e4;color:#0a7a3a}
+.pal{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.pal button{font-size:12px;padding:3px 7px}
+pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;white-space:pre-wrap;margin:6px 0;font:13px/1.5 Consolas,monospace}
+table.t{width:100%;border-collapse:collapse;font-size:13px}.t th,.t td{border:1px solid var(--bd);padding:5px 7px;vertical-align:top;white-space:pre-wrap}
+.t th{background:#eef2f9;text-align:left}
+.hint{font-size:12px;color:var(--mut)}.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tit{background:#eaf1ff;border:1px solid #bcd0ff;border-radius:6px;padding:8px 10px;display:flex;gap:8px;align-items:center}.tit b{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 Portal QA – Cenários BDD / Step by Step (OpenText)</h1>
+  <div class="sub">Desenvolvido por ThiagoCM • QA Engineer</div>
+  <div class="acts">
+    <button onclick="novo()">+ Novo cenário</button>
+    <button class="p" onclick="salvar()">💾 Salvar</button>
+    <button class="g" onclick="exportarHTML()">⬇ Exportar HTML</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="card"><h2>Cenários salvos</h2><div id="lista"></div><div class="hint">Salvos no navegador (localStorage).</div></div>
+  </section>
+
+  <section>
+    <div class="card"><h2>1. Dados do cenário</h2>
+      <label>Título do cenário (ex.: ID – descrição)</label><input id="titulo" oninput="upd()">
+      <label>Funcionalidade / Feature (BDD)</label><input id="feature" oninput="upd()">
+      <div class="row"><div><label>Plataforma</label><select id="plat" onchange="upd();pal()"><option>PDV</option><option>Mobile</option></select></div>
+      <div><label>Modelo</label><select id="modo" onchange="upd()"><option value="BDD">BDD (Gherkin)</option><option value="STEP">Step by Step</option></select></div></div>
+      <label>Pré-condição (opcional – usada no BDD como Contexto e no Step como pré-requisito)</label><textarea id="pre" oninput="upd()" style="min-height:40px"></textarea>
+    </div>
+    <div class="card"><h2>2. Fluxos (clique para adicionar, na ordem)</h2><div id="pal" class="pal"></div>
+      <button class="s" onclick="addCustom()">+ Passo livre (prefixe com = para resultado esperado)</button>
+      <div id="blocos" style="margin-top:8px"></div></div>
+    <div class="card" id="cardItens"><h2>3. Itens (SKU / quantidade)</h2>
+      <div class="hint">Fluxos de produto são repetidos para cada item.</div><div id="itens"></div>
+      <button class="s" onclick="addItem()">+ Item</button></div>
+    <div class="card"><h2>4. Dados do teste</h2><div id="campos"><span class="hint">Adicione fluxos para ver os campos.</span></div></div>
+  </section>
+
+  <section>
+    <div class="card"><h2>Pré-visualização</h2>
+      <div class="tit"><b id="pvTit"></b><button class="s" onclick="cp(S().title||'')">Copiar título</button></div>
+      <div id="prev"></div></div>
+  </section>
+</main>
+
+<script>
+/* ============ BIBLIOTECA DE FLUXOS (extraída dos .txt) ============
+ Sintaxe: "texto" = ação | "?texto" = ação opcional/condicional | "=texto" = resultado esperado
+ {{campo}} = dado preenchível */
+const F = (id,plat,nome,steps,o={})=>({id,plat,nome,steps,...o});
+const LOGM=['Acesso o app LinxMobile','Seleciono o Operador de Vendas "{{operador}}"','Insiro a senha (PIN) e confirmo em "OK"'];
+const NF=['=É exibida a mensagem "Pagamento Finalizado!"','Clico em "Imprimir" para emitir a nota fiscal','=Exibe os dados da nota fiscal para validação'];
+const TEFMSG=['=Comunica-se ao servidor Sitef','Seleciono o tipo de cartão "Magnético/Chip"','=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"','=Exibe mensagem "{{tefTipo}} selecionado"','Digito a senha no Pinpad móvel','=Exibe mensagem "Retire o cartão da leitora"','=Exibe mensagem "Transação concluída!"'];
+const GER=['Seleciono a Gerente "{{gerente}}"','Insiro a senha (PIN) da gerente','Clico em "Confirmar"'];
+const FLOWS=[
+F('m_login','Mobile','Acesso / Login',LOGM,{cat:'given'}),
+F('m_pre','Mobile','Pré-Atendimento',['Entro no menu "Pré-Atendimento"','Seleciono o pedido "{{pedido}}" na Lista de Pedidos','?Clico em "Confirmar"','?Clico em "Sim" para recuperar o atendimento']),
+F('m_cli','Mobile','Identificação do Cliente',['Acesso o menu "Cliente"','Busco o cliente por Nome "{{nome}}" ou CPF "{{cpf}}"','Associo o cliente ao carrinho de compras']),
+F('m_menuprod','Mobile','Menu Produtos',['Acesso o menu "Produtos"']),
+F('m_show','Mobile','Produto – Showrooming (por item)',['Clico em "Pesquisar estoque virtual"','Seleciono a quantidade {{qtd}} para o SKU {{sku}}','?Seleciono o endereço "{{endereco}}" e clico em "Ok"','?Seleciono a modalidade de frete "{{frete}}"','Clico em "Adicionar ao carrinho"','=Exibe mensagem "Item adicionado ao carrinho"'],{repeat:1}),
+F('m_prod','Mobile','Produto – Leitura/SKU (por item)',['No campo código de barras, leio a etiqueta com a câmera ou digito o SKU {{sku}}','?Ajusto a quantidade para {{qtd}}','Clico em "Enviar ao carrinho"','No canto superior direito clico em "Carrinho"','=Exibe mensagem "Item adicionado ao carrinho"'],{repeat:1}),
+F('m_dv','Mobile','Desconto na Venda',['Clico no botão "Desconto"','?Insiro o valor do Desconto/Acréscimo "{{desconto}}"','Seleciono o motivo de desconto "{{motivoDesc}}"','Clico em "Aplicar desconto"',...GER,'=Exibe o desconto da venda']),
+F('m_di','Mobile','Desconto no Item',['Clico em + para expandir os detalhes do produto','Arrasto o item para a esquerda para exibir as opções','Clico no ícone "$"','?Insiro o valor do Desconto/Acréscimo "{{desconto}}"','Seleciono o motivo de desconto "{{motivoDesc}}"','Clico em "Aplicar desconto"',...GER,'=Exibe o desconto do item no produto']),
+F('m_tp','Mobile','Ticket Presente',['Clico em + para expandir os detalhes do produto','Arrasto o item para a esquerda para exibir as opções','Clico no ícone de embalagem %','?Clico em + para definir a quantidade de tickets presente: {{qtdTicket}}','Clico em "Sim"']),
+F('m_caixa','Mobile','Envio para o Caixa',['Clico em "Enviar Caixa"','?Insiro a mensagem e clico no visto','=Exibe "Pedido enviado com sucesso!"']),
+F('m_pagar','Mobile','Botão Pagar',['?Clico no botão "Pagar"']),
+F('m_vinc','Mobile','Msg: vincular cliente (NFC-e)',['=Exibe mensagem "Valor ... é obrigatório vincular cliente!"']),
+F('m_din','Mobile','Pgto – Dinheiro',['?Seleciono a forma de pagamento "Dinheiro"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','?Clico em "Confirmar" para finalizar a venda'],{cat:'pay'}),
+F('m_pos','Mobile','Pgto – POS Manual',['?Seleciono a forma de pagamento "POS Manual"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','?Clico em "Confirmar" para finalizar a venda','=Abre o modal POS MANUAL','Seleciono o tipo "{{tipoCartao}}" (Crédito/Débito/PIX)','Seleciono a administradora do cartão "{{adm}}"','?Insiro o NSU {{nsu}}, Nº de aprovação {{aprov}} e Valor pago {{valor}}','Clico em "OK"'],{cat:'pay'}),
+F('m_deb','Mobile','Pgto – Débito TEF',['?Seleciono a forma de pagamento "Débito TEF"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','?Clico em "Confirmar" para finalizar a venda',...TEFMSG.map(s=>s.replace('{{tefTipo}}','Débito'))],{cat:'pay'}),
+F('m_cre','Mobile','Pgto – Crédito TEF',['?Seleciono a forma de pagamento "Crédito TEF"','Insiro o valor a pagar {{valor}}','Seleciono "{{modCredito}}" (À vista / Parcelado Loja / Parcelado ADM)','?Insiro o número de parcelas {{parcelas}}','Clico em "Confirmar"','Clico em "Adicionar"','?Clico em "Confirmar" para finalizar a venda',...TEFMSG.map(s=>s.replace('{{tefTipo}}','Crédito'))],{cat:'pay'}),
+F('m_gift','Mobile','Pgto – Linx Gift Card',['?Seleciono a forma de pagamento "Linx Gift Card"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','?Clico em "Confirmar" para finalizar a venda','=Abre o modal de dados do cartão','Insiro o número do cartão {{cartaoGift}} e a senha','Clico em "Confirmar"'],{cat:'pay'}),
+F('m_qr','Mobile','Pgto – QR Linx',['?Seleciono a forma de pagamento "QR Linx"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','?Clico em "Confirmar" para gerar o QR Code','=Abre a tela do QR Linx para leitura','Faço a leitura do QR exibido'],{cat:'pay'}),
+F('m_vt','Mobile','Pgto – Vale Troca',['?Seleciono a forma de pagamento "Vale Troca"','Insiro o valor a pagar {{valor}} e clico em "Adicionar"','=Exibe mensagem "Desconto Cashback recalculado. Por favor confirme os valores"','Clico em "Ok"','?Clico em "Confirmar" para finalizar a venda'],{cat:'pay'}),
+F('m_cb','Mobile','Msgs Cashback / Pontos',['=Exibe mensagem "Desconto aplicado com sucesso."','=Exibe mensagem "Pontos emitidos com sucesso!"','=Exibe mensagem "Cashback cancelado com sucesso!"']),
+F('m_nota','Mobile','Emissão de Nota',NF),
+F('m_dev','Mobile','Devolução / Troca',['Entro no menu "Devolução"','?Leio a etiqueta com a câmera','ou clico no ícone de lupa e digito o SKU {{sku_dev}}','?Clico em "Enviar para devolução"','Insiro o valor {{valorTroca}} e clico em "Alterar preço na troca"','?Clico no ícone "<->" para enviar ao carrinho','?Clico em "Gerar Vale"','?Seleciono "Devolução em Vale Omni"','?Clico em "Confirmar"','=É exibido "Pagamento Finalizado!"','Clico em "Imprimir" para gerar o cupom fiscal','=Exibe os dados da nota fiscal para validação']),
+F('m_canc','Mobile','Cancelamento de Atendimento',['Acesso o menu "Atendimentos concluídos"','Localizo o atendimento {{atendimento}} e clico em "+"','?Pressiono e arrasto o atendimento para a esquerda','Nos ícones exibidos clico em "X"','?Seleciono o motivo do cancelamento "{{motivoCanc}}"','Clico em "Confirmar"',...GER]),
+F('m_canctef','Mobile','Cancelamento – Pagamento TEF',['=Exibe mensagem "CANCELAR PAGAMENTO"','Clico em "Confirmar"','Seleciono o tipo de cancelamento "{{tipoCanc}}" (Débito/Crédito)','Clico em "Confirmar"','Digito o valor da transação {{valor}} (em Reais)','Clico em "Confirmar"','Digito a data da transação {{dataTrans}}','Clico em "Confirmar"','Digito o número do documento a ser cancelado {{nDoc}}','Clico em "Confirmar"',...TEFMSG.map(s=>s.replace('{{tefTipo}}','Débito'))]),
+F('m_cancres','Mobile','Resultado do Cancelamento',['=Exibe mensagem "Vale troca estornado"','=Exibe mensagem "Givex estornado"','=O atendimento muda para Background Vermelho','=Exibe mensagem "Cancelado"'])
+];
+const PGER=['Seleciono a Gerente "{{gerente}}"','Insiro a senha (PIN) da gerente','Clico em "Confirmar"'];
+const POSTAIL=['No menu lateral clico em "Incluir (F4)"','Seleciono o tipo de pagamento "{{tipoPgtoPOS}}"','Seleciono a administradora do cartão "{{adm}}"','?Insiro o NSU {{nsu}} e o Nº de aprovação {{aprov}}','?Clico em "Finalizar (F2)" para finalizar a venda'];
+const BRAVO_MID=[{sel:'Condição (Fatura / Carnê)',opts:[{n:'Fatura',s:['?Clico no botão "Fatura"']},{n:'Carnê',s:['?Clico no botão "Carnê"']}]},'?Seleciono a simulação de parcelamento {{parcelas}}x','=É exibido o demonstrativo, valor e juros conforme as escolhas','Clico em "Continuar"','=É exibida a Revisão e deve refletir as escolhas feitas','Clico em "Iniciar Pagamento"'];
+const TICKMENU='No menu lateral clico em "Tickets, PVs e DAVs (F4)"';
+const PDV_FLOWS=[
+F('p_login','PDV','Acesso / Login',['Acesso a Tela de Vendas do LinxPOS-e','Seleciono o Operador de Vendas "{{operador}}"','Insiro a senha (PIN) e confirmo em "OK"'],{cat:'given'}),
+F('p_vend','PDV','Seleção de Vendedor',['Seleciono o vendedor "{{vendedor}}" da lista exibida','Clico em "OK" para confirmar']),
+F('p_anula','PDV','Anula Vendas',[TICKMENU,'Seleciono a opção "Ticket"','Na lista seleciono a venda {{ticket}} e clico em "Ok"','No menu lateral clico em "Cancelar (F7)"','=Exibe a mensagem "Deseja realmente cancelar essa venda?"','Clico em "SIM" para confirmar','Seleciono o motivo "{{motivoCanc}}" e clico em "SIM"','=Exibe a mensagem "A nota fiscal de saída nº xxx foi cancelada."']),
+F('p_resg','PDV','Resgate Vendas ⇄',[TICKMENU,{sel:'Tipo de resgate',opts:[
+ {n:'Pré-Vendas',s:['Seleciono a opção "Pré-Vendas"','Na lista seleciono a venda {{pedido}} e clico em "Ok"','=O pedido é inserido no carrinho de compras']},
+ {n:'Orçamentos',s:['Seleciono a opção "Orçamentos"','Na lista seleciono a venda {{pedido}} e clico em "Ok"','=O pedido é inserido no carrinho de compras']},
+ {n:'Orçamentos OMS',s:['Seleciono a opção "Orçamentos OMS"','Na lista seleciono a venda {{pedido}} e clico em "Ok"','=Exibe a mensagem "Você deseja efetivar o pedido abaixo?"','Clico em "SIM" para confirmar','=O pedido é inserido no carrinho de compras']}]}]),
+F('p_cli','PDV','Identificação do Cliente',['Insiro o documento do cliente {{cpf}} no campo Cód/CPF','?Clico em "Enter" para buscar o cadastro no sistema']),
+F('p_dev','PDV','Devolução',['Clico no botão "Troca"','Seleciono a opção de busca "{{tipoBuscaTroca}}" (Cód/CPF, Documento, Ticket presente, Compra Online, Compra não identificada)','?Leio a etiqueta ou digito o SKU {{sku_dev}} no campo Produto','?Clico em "Buscar"','Escolho o item clicando na caixa de seleção','Clico em "Continuar" para enviar ao carrinho','Clico em "Pagamento (F3)" para avançar','?Seleciono "Vale Omni"','Clico em "Finalizar (F2)"','=É emitido um cupom de troca','=Não deve exibir a opção de gerar NFE','=A venda é finalizada com sucesso']),
+F('p_show','PDV','Showrooming (por item)',['Clico no botão Showrooming "Carrinho de compras"','=Abre o modal do Showrooming','Seleciono o endereço "{{endereco}}" para entrega e clico em "->" para avançar','Leio ou insiro o item {{sku}} (qtd {{qtd}}) no campo Produto','Clico em "->" para avançar','Seleciono a modalidade de entrega "{{frete}}" (PAC, STD, SEDEX, SCH, NORMAL)','Clico em "->" para avançar, clico em "Sim" e "Finalizar"','=É criado o pedido showrooming','Clico em "OK" para confirmar'],{repeat:1}),
+F('p_tp','PDV','Ticket Presente',['Clico no botão "Ticket Presente"']),
+F('p_prod','PDV','Produto (por item)',['?Informo a quantidade {{qtd}}','Leio ou insiro o SKU {{sku}} no campo "Produto F10"','=O item é adicionado ao carrinho'],{repeat:1}),
+F('p_gcat','PDV','Ativação Gift Card',['?Clico no botão de "Gift Card"','=Abre o modal de dados do Gift Card','Seleciono "Adicionar Gift Card"','Insiro o número do cartão {{cartaoGift}} e a senha','Informo o valor a carregar no cartão {{valorGift}}','Clico em "Adicionar"','=É adicionado o Gift Card ao carrinho de compras']),
+F('p_dv','PDV','Desconto Venda',['Clico no botão "Desconto"','?Insiro o valor do Desconto/Acréscimo "{{desconto}}"','Seleciono o motivo de desconto "{{motivoDesc}}"','Clico em "Aplicar desconto"',...PGER,'=Exibe o desconto da venda']),
+F('p_di','PDV','Desconto Item',['Clico em + para expandir os detalhes do produto','Arrasto o item para a esquerda para exibir as opções','Clico no ícone "$"','?Insiro o valor do Desconto/Acréscimo "{{desconto}}"','Seleciono o motivo de desconto "{{motivoDesc}}"','Clico em "Aplicar desconto"',...PGER,'=Exibe o desconto do item no produto']),
+F('p_avpg','PDV','Avançar Pagamento',['?Clico no botão "Pagamento (F3)"']),
+F('p_vinc','PDV','Mensagem Vincular Cliente (NFC-e)',['=Exibe mensagem "Valor ... é obrigatório vincular cliente!"']),
+F('p_cbd','PDV','Desconto Cashback',['=Exibe "Desconto aplicado com sucesso."']),
+F('p_assist','PDV','Pagamento – Assistente de Pagamento ⇄',['?Seleciono a opção "Assistente de Pagamento"','Clico em "Finalizar (F2)"','=Abre o modal Assistente de Pagamento','Insiro o valor a pagar {{valor}} referente ao Saldo a Pagar',{sel:'Forma de pagamento',opts:[
+ {n:'Dinheiro',s:['?Seleciono a forma de pagamento "Dinheiro"','Insiro o valor entregue ao operador {{valorEntregue}} para recálculo do troco']},
+ {n:'Cartão Crédito',s:['?Seleciono a forma de pagamento "Cartão Crédito"']},
+ {n:'Cartão Débito',s:['?Seleciono a forma de pagamento "Cartão Débito"']},
+ {n:'Cartão Crédito POS',s:['?Seleciono a forma de pagamento "Cartão Crédito POS"',...POSTAIL]},
+ {n:'Cartão Débito POS',s:['?Seleciono a forma de pagamento "Cartão Débito POS"',...POSTAIL]},
+ {n:'Pix',s:['?Seleciono a forma de pagamento "Pix"']}]},'Clico em "Continuar (F2)"'],{cat:'pay'}),
+F('p_din','PDV','Pagamento – Dinheiro',['?Seleciono a forma de pagamento "Dinheiro"','Insiro o valor pago pelo cliente {{valorEntregue}}','?Clico em "Finalizar (F2)" para finalizar a venda'],{cat:'pay'}),
+F('p_deb','PDV','Pagamento – Débito TEF',['?Seleciono a forma de pagamento "Cartão Débito TEF"','?Clico em "Finalizar (F2)" para finalizar a venda','=Comunica-se ao servidor Sitef','=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"','=Exibe mensagem "Débito selecionado"','Digito a senha no Pinpad fixo','=Exibe mensagem "Retire o cartão da leitora"','=Exibe mensagem "Transação concluída!"'],{cat:'pay'}),
+F('p_cre','PDV','Pagamento – Crédito TEF ⇄',['?Seleciono a forma de pagamento "Cartão Crédito TEF"','?Clico em "Finalizar (F2)" para finalizar a venda','=Comunica-se ao servidor Sitef','Seleciono o tipo de cartão "Magnético/Chip"','Seleciono "{{modCredito}}" (À vista / Parcelado Loja / Parcelado ADM)',{sel:'Parcelamento',opts:[{n:'Sem parcelamento (à vista)',s:[]},{n:'Com parcelamento',s:['?Insiro o número de parcelas {{parcelas}}','Clico em "Confirmar"']}]},'=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"','=Exibe mensagem "Crédito selecionado"','Digito a senha no Pinpad fixo','=Exibe mensagem "Retire o cartão da leitora"','=Exibe mensagem "Transação concluída!"'],{cat:'pay'}),
+F('p_parc','PDV','Parcelamento',['?Insiro o número de parcelas {{parcelas}}','Clico em "Confirmar"'],{cat:'pay'}),
+F('p_pos','PDV','Pagamento – POS ⇄',[{sel:'Tipo POS',opts:[
+ {n:'Cartão Débito POS',s:['?Seleciono a forma de pagamento "Cartão Débito POS"',...POSTAIL]},
+ {n:'Cartão Crédito POS',s:['?Seleciono a forma de pagamento "Cartão Crédito POS"',...POSTAIL]}]}],{cat:'pay'}),
+F('p_pix','PDV','Pagamento – Pix',['?Seleciono a forma de pagamento "Pix"','?Clico em "Finalizar (F2)" para finalizar a venda','=Exibe o QR Code para leitura','Faço a leitura do QR exibido','=Exibe mensagem "Pagamento confirmado!"'],{cat:'pay'}),
+F('p_gift','PDV','Pagamento – Gift Card',['?Clico no botão de "Gift Card"','=Abre o modal de dados do Gift Card','Seleciono "Adicionar Gift Card"','Insiro o número do cartão {{cartaoGift}} e a senha','Clico em "Confirmar"','?Clico em "Finalizar (F2)" para finalizar a venda'],{cat:'pay'}),
+F('p_vt','PDV','Pagamento – Vale Troca',['?Clico no botão de "Vale Troca"','=Abre modal com lista de todos os vales ativos','Seleciono o vale troca {{vale}}','Insiro o valor a resgatar {{valorVale}}','Clico em "Ok"'],{cat:'pay'}),
+F('p_ccr','PDV','Pagamento – CCR',['?Clico no botão de "CCR"','=Abre modal com lista de todos os vales ativos','Seleciono o vale {{vale}}','Insiro o valor a resgatar {{valorVale}}','Clico em "Ok"'],{cat:'pay'}),
+F('p_bravo','PDV','Pagamento – Bravo ⇄',['Clico no botão de "Cartão Bravo"','=Abre modal "Como o cliente deseja autorizar?"',{sel:'Canal de autorização',opts:[
+ {n:'Cartão no Pinpad',s:['Clico no canal "Cartão no Pinpad"','Insiro o Cartão Pismo no pinpad','Retiro o Cartão Pismo do pinpad','Clico em "Continuar"','?Informo o valor a pagar {{valor}}','Clico em "Continuar" para condições de pagamento']},
+ {n:'QR Code no App Renner',s:['Clico no canal "QR Code no App Renner"','Digito o CPF do cliente {{cpf}} no Pinpad','?Informo o valor a pagar {{valor}}','Clico em "Continuar" para condições de pagamento']}]},...BRAVO_MID,{follow:2,opts:[
+ {n:'Cartão no Pinpad',s:['Insiro o Cartão Pismo no pinpad','Retiro o Cartão Pismo do pinpad','?Digito a senha do cartão','=É exibida a mensagem "Pagamento autorizado com sucesso!"','Clico em "Fechar"']},
+ {n:'QR Code no App Renner',s:['=É gerado o QRcode do App Renner','?Faço a leitura do QR pelo App Renner','=É exibida a mensagem "Pagamento autorizado com sucesso!"','Clico em "Fechar"']}]}],{cat:'pay'}),
+F('p_cbmsg','PDV','Mensagem Cashback recalculado',['=Exibe mensagem "Desconto Cashback recalculado. Por favor confirme os valores"','Clico em "Ok"']),
+F('p_cbpts','PDV','Mensagem Cashback pontos emitido',['=É exibida a mensagem "Pontos emitidos com sucesso!"']),
+F('p_final','PDV','Finalizar Venda',['?Clico em "Finalizar (F2)" para finalizar a venda','=É exibida a mensagem "Transmitindo para Sefaz!"','=A nota fiscal é emitida com sucesso'])
+];
+FLOWS.push(...PDV_FLOWS);
+const PDV_FIELDS={vendedor:'Vendedor',tipoPgtoPOS:'Tipo de pagamento POS (Crédito/Débito)',valorGift:'Valor a carregar Gift Card (R$)',valorEntregue:'Valor entregue ao operador (R$)',formaAssist:'Forma de pagto no assistente',vale:'Vale / Nº do vale',valorVale:'Valor a resgatar do vale (R$)'};
+const FIELDS={...PDV_FIELDS,operador:'Operador de Vendas',gerente:'Gerente',pedido:'Nº do pedido',nome:'Nome do cliente',cpf:'CPF',endereco:'Endereço de entrega',frete:'Frete (STD/SEDEX/PAC)',desconto:'Desconto/Acréscimo (valor ou %)',motivoDesc:'Motivo do desconto',qtdTicket:'Qtd. ticket presente',valor:'Valor do pagamento (R$)',tipoCartao:'Tipo (Crédito/Débito/PIX)',adm:'Administradora do cartão',nsu:'NSU',aprov:'Nº aprovação',modCredito:'Modalidade crédito',parcelas:'Nº de parcelas',cartaoGift:'Nº cartão Gift',sku_dev:'SKU da devolução',valorTroca:'Valor na troca (R$)',atendimento:'Atendimento (nº)',motivoCanc:'Motivo do cancelamento',tipoCanc:'Tipo cancelamento (Débito/Crédito)',dataTrans:'Data da transação',nDoc:'Nº do documento',ticket:'Nº do ticket',tipoBuscaTroca:'Tipo de busca na troca'};
+
+/* ============ ESTADO ============ */
+const KEY='portalqa.v1';let DB=JSON.parse(localStorage.getItem(KEY)||'[]');let cur=null;
+const $=id=>document.getElementById(id);const S=()=>cur;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const flow=id=>FLOWS.find(f=>f.id===id);
+function novo(){cur={id:Date.now(),title:'',feature:'',plat:'PDV',mode:'BDD',pre:'',blocks:[],data:{},items:[{sku:'',qtd:'1'}]};load();}
+function load(){cur.blocks=cur.blocks.filter(b=>b.custom||flow(b.flow));const s=cur;$('titulo').value=s.title;$('feature').value=s.feature;$('plat').value=s.plat;$('modo').value=s.mode;$('pre').value=s.pre||'';pal();render();}
+function upd(){const s=cur;s.title=$('titulo').value;s.feature=$('feature').value;s.plat=$('plat').value;s.mode=$('modo').value;s.pre=$('pre').value;preview();}
+const TOP=['p_login','p_vend','p_cli','p_prod','p_avpg'];
+function pal(){$('pal').innerHTML=FLOWS.filter(f=>f.plat===$('plat').value).sort((x,y)=>{const i=TOP.indexOf(x.id),j=TOP.indexOf(y.id);return (i<0?99:i)-(j<0?99:j)}).map(f=>`<button onclick="addFlow('${f.id}')">${esc(f.nome)}</button>`).join('');}
+function addFlow(id){const f=flow(id);const hasSel=!!(f&&f.steps.some(x=>x&&x.sel));cur.blocks.push({flow:id,off:[],open:hasSel});render();}
+function addCustom(){cur.blocks.push({custom:1,name:'Passos livres',text:''});render();}
+function addItem(){cur.items.push({sku:'',qtd:'1'});render();}
+function mv(i,d){const b=cur.blocks,j=i+d;if(j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];render();}
+function rm(i){cur.blocks.splice(i,1);render();}
+function tog(i){const e=document.getElementById('b'+i);e.classList.toggle('open');(cur.blocks[i].open=e.classList.contains('open'));}
+function isOff(b,k){return b.off.some(o=>String(o)===String(k));}
+function items(f,b){const r=[];f.steps.forEach((x,i)=>{if(typeof x==='string')r.push({key:i,raw:x});else{const idx=x.follow!==undefined?x.follow:i;const p=(b&&b.pick&&b.pick[idx])||0;(x.opts[p]?.s||[]).forEach((y,k)=>r.push({key:i+'_'+p+'_'+k,raw:y}));}});return r;}
+function chk(i,k,v){const o=cur.blocks[i].off;const p=o.findIndex(x=>String(x)===String(k));if(v&&p>=0)o.splice(p,1);if(!v&&p<0)o.push(k);preview();renderCampos();}
+function pick(i,si,v){const b=cur.blocks[i];(b.pick=b.pick||{})[si]=+v;b.open=true;render();}
+function pickSummary(f,b){const ps=f.steps.map((x,si)=>x&&x.sel?x.opts[(b&&b.pick&&b.pick[si])||0].n:null).filter(Boolean);return ps.length?` <span class="hint">[${esc(ps.join(' · '))}]</span>`:'';}
+function stepRow(i,key,raw,b){const p=parseStep(raw);return `<label class="st ${p.type}"><input type="checkbox" ${isOff(b,key)?'':'checked'} onchange="chk(${i},'${key}',this.checked)"><span><span class="tag ${p.type}">${p.type==='E'?'ESPERADO':p.opt?'VALIDAÇÃO':'AÇÃO'}</span> ${esc(p.text)}</span></label>`;}
+function stepsHtml(f,b,i){return f.steps.map((x,si)=>{if(typeof x==='string')return stepRow(i,si,x,b);if(x.follow!==undefined){const p=(b.pick&&b.pick[x.follow])||0;return (x.opts[p]?.s||[]).map((y,k)=>stepRow(i,si+'_'+p+'_'+k,y,b)).join('');}const p=(b.pick&&b.pick[si])||0;return `<div style="margin:6px 0;padding:4px 6px;background:#fff7e0;border-radius:6px"><b class="hint">⇄ ${esc(x.sel)}:</b> <select style="width:auto" onchange="pick(${i},${si},this.value)">${x.opts.map((o,k)=>`<option value="${k}" ${k===p?'selected':''}>${esc(o.n)}</option>`).join('')}</select></div>`+x.opts[p].s.map((y,k)=>stepRow(i,si+'_'+p+'_'+k,y,b)).join('');}).join('');}
+function setData(k,v){cur.data[k]=v;preview();}
+function setItem(i,k,v){cur.items[i][k]=v;preview();}
+function qtd(i,d){const n=Math.max(1,(parseInt(cur.items[i].qtd)||1)+d);cur.items[i].qtd=String(n);render();}
+function delItem(i){cur.items.splice(i,1);render();}
+function setCustom(i,v){cur.blocks[i].text=v;preview();}
+function parseStep(raw){let t='A',opt=false,x=raw;if(x[0]==='=')t='E',x=x.slice(1);else if(x[0]==='?')opt=true,x=x.slice(1);return{type:t,opt,text:x};}
+
+/* ============ COMPILAÇÃO ============ */
+function sub(t,v){return t.replace(/\{\{(\w+)\}\}/g,(m,k)=>(v[k]!==undefined&&String(v[k]).trim()!=='')?v[k]:'<'+k+'>');}
+function compile(s){const out=[];
+ s.blocks.forEach(b=>{
+  if(b.custom){(b.text||'').split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const p=parseStep(l);out.push({...p,text:sub(p.text,s.data),cat:''});});return;}
+  const f=flow(b.flow);if(!f)return;const base=items(f,b).filter(o=>!isOff(b,o.key)).map(o=>({i:o.key,x:o.raw}));
+  const run=v=>base.forEach(o=>{const p=parseStep(o.x);out.push({...p,text:sub(p.text,v),cat:f.cat||'',raw:o.x});});
+  if(f.repeat){s.items.forEach(it=>run({...s.data,sku:it.sku,qtd:it.qtd}));}else run(s.data);});
+ return out;}
+function isVal(a){return a.type==='E'||a.opt;}
+function stepRows(list){return list.map(a=>({d:isVal(a)?'':a.text,e:isVal(a)?a.text:'',v:isVal(a)}));}
+function stepsText(s,list){return list.map(a=>'- '+(isVal(a)?'? ':'')+a.text).join('\n');}
+function bddText(s,list){const L=['# language: pt','Funcionalidade: '+(s.feature||s.title||'<feature>'),'','  Cenário: '+(s.title||'<título>')];
+ if(s.pre&&s.pre.trim()){s.pre.trim().split('\n').forEach((l,i)=>L.push('    '+(i?'E ':'Dado ')+l.trim()));}
+ let prev=(s.pre&&s.pre.trim())?'G':'';
+ list.forEach(a=>{let kw;
+  if(a.type==='E'){kw=prev==='T'?'E':'Então';prev='T';}
+  else if(a.cat==='given'&&(prev===''||prev==='G')){kw=prev==='G'?'E':'Dado';prev='G';}
+  else{kw=prev==='W'?'E':'Quando';prev='W';}
+  L.push('    '+kw+' '+a.text);});
+ return L.join('\n');}
+function tsv(rows){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';return ['Step Name\tDescription\tExpected Result',...rows.map((r,i)=>q('Passo '+String(i+1).padStart(2,'0'))+'\t'+q(r.d)+'\t'+q(r.e))].join('\n');}
+
+/* ============ RENDER ============ */
+function render(){const s=cur;
+ $('blocos').innerHTML=s.blocks.map((b,i)=>{
+  if(b.custom)return `<div class="blk ${b.open?'open':''}" id="b${i}"><div class="h" onclick="tog(${i})"><b>✏ ${esc(b.name)}</b><button class="s" onclick="event.stopPropagation();mv(${i},-1)">↑</button><button class="s" onclick="event.stopPropagation();mv(${i},1)">↓</button><button class="s" onclick="event.stopPropagation();rm(${i})">✕</button></div><div class="b"><textarea oninput="setCustom(${i},this.value)" placeholder="Um passo por linha. =resultado esperado">${esc(b.text)}</textarea></div></div>`;
+  const f=flow(b.flow);if(!f)return '';
+  return `<div class="blk ${b.open?'open':''}" id="b${i}"><div class="h" onclick="tog(${i})"><b>${i+1}. ${esc(f.nome)}${pickSummary(f,b)}</b><button class="s" onclick="event.stopPropagation();mv(${i},-1)">↑</button><button class="s" onclick="event.stopPropagation();mv(${i},1)">↓</button><button class="s" onclick="event.stopPropagation();rm(${i})">✕</button></div><div class="b">${stepsHtml(f,b,i)}</div></div>`;}).join('')||'<span class="hint">Nenhum fluxo adicionado.</span>';
+ const rep=s.blocks.some(b=>!b.custom&&flow(b.flow)&&flow(b.flow).repeat);$('cardItens').style.display=rep?'':'none';
+ $('itens').innerHTML=s.items.map((it,i)=>`<div class="row" style="margin-top:4px"><input placeholder="SKU" value="${esc(it.sku)}" oninput="setItem(${i},'sku',this.value)"><div class="row" style="flex:none;gap:2px"><button class="s" onclick="qtd(${i},-1)" title="Diminuir">−</button><input type="number" min="1" step="1" placeholder="Qtd" style="width:64px;text-align:center" value="${esc(it.qtd)}" oninput="setItem(${i},'qtd',this.value)"><button class="s" onclick="qtd(${i},1)" title="Aumentar">+</button></div><button class="s" onclick="delItem(${i})">✕</button></div>`).join('');
+ renderCampos();preview();renderLista();}
+function usedKeys(){const k=new Set();cur.blocks.forEach(b=>{if(b.custom){(b.text.match(/\{\{(\w+)\}\}/g)||[]).forEach(m=>k.add(m.slice(2,-2)));return;}const f=flow(b.flow);if(!f)return;items(f,b).forEach(o=>{if(isOff(b,o.key))return;(o.raw.match(/\{\{(\w+)\}\}/g)||[]).forEach(m=>k.add(m.slice(2,-2)));});});k.delete('sku');k.delete('qtd');return[...k];}
+function renderCampos(){const ks=usedKeys();$('campos').innerHTML=ks.length?ks.map(k=>`<label>${esc(FIELDS[k]||k)} <span class="hint">{{${k}}}</span></label><input value="${esc(cur.data[k]||'')}" oninput="setData('${k}',this.value)">`).join(''):'<span class="hint">Adicione fluxos para ver os campos.</span>';}
+function preview(){const s=cur;const list=compile(s);$('pvTit').textContent=s.title||'(sem título)';
+ if(!list.length){$('prev').innerHTML='<span class="hint">Sem passos.</span>';return;}
+ if(s.mode==='BDD'){const t=bddText(s,list);$('prev').innerHTML=`<button class="s p" onclick="cp(this.nextElementSibling.textContent)">Copiar BDD</button><pre>${esc(t)}</pre>`;}
+ else{const r=stepRows(list);window._rows=r;window._txt=stepsText(s,list);$('prev').innerHTML=`<button class="s p" onclick="cp(tsv(window._rows))">Copiar tabela</button> <button class="s p" onclick="cp(window._txt)">Copiar texto (- passo / - ? validação)</button><table class="t"><tr><th>Step Name</th><th>Description</th><th>Expected Result (validação ?)</th></tr>${r.map((x,i)=>`<tr><td>Passo ${String(i+1).padStart(2,'0')}</td><td>${esc(x.d)}</td><td>${esc(x.e)}</td></tr>`).join('')}</table>`;}}
+function renderLista(){$('lista').innerHTML=DB.map(s=>`<div class="sc ${cur&&cur.id===s.id?'on':''}" onclick="abrir(${s.id})"><span>${esc(s.title||'(sem título)')}<br><span class="hint">${s.plat} · ${s.mode}</span></span><button class="s" onclick="event.stopPropagation();del(${s.id})">✕</button></div>`).join('')||'<span class="hint">Nenhum.</span>';}
+function salvar(){upd();const i=DB.findIndex(x=>x.id===cur.id);if(i>=0)DB[i]=JSON.parse(JSON.stringify(cur));else DB.push(JSON.parse(JSON.stringify(cur)));localStorage.setItem(KEY,JSON.stringify(DB));renderLista();}
+function abrir(id){cur=JSON.parse(JSON.stringify(DB.find(x=>x.id===id)));load();}
+function del(id){if(!confirm('Excluir cenário?'))return;DB=DB.filter(x=>x.id!==id);localStorage.setItem(KEY,JSON.stringify(DB));if(cur.id===id)novo();else renderLista();}
+function cp(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>fb(t));}else fb(t);}
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();}
+
+/* ============ EXPORTAR HTML ============ */
+function exportarHTML(){upd();const all=DB.some(x=>x.id===cur.id)?DB:[...DB,cur];
+ const cards=all.map(s=>{const list=compile(s);let body;
+  if(s.mode==='BDD'){const t=bddText(s,list);body=`<div class="sec"><div class="bar"><b>BDD</b><button data-t="${esc(t)}">📋 Copiar BDD</button></div><pre>${esc(t)}</pre></div>`;}
+  else{const r=stepRows(list);const T=tsv(r);const TX=stepsText(s,list);body=`<div class="sec"><div class="bar"><b>STEP BY STEP</b><span><button data-t="${esc(T)}">📋 Copiar tabela</button> <button data-t="${esc(TX)}">📋 Copiar texto (- / - ?)</button></span></div><table><tr><th>Step Name</th><th>Description</th><th>Expected Result</th></tr>${r.map((x,i)=>{const n='Passo '+String(i+1).padStart(2,'0');return `<tr><td>${n}</td><td>${esc(x.d)}${x.d?`<br><button class="s" data-t="${esc(x.d)}">copiar</button>`:''}</td><td>${esc(x.e)}${x.e?`<br><button class="s" data-t="${esc(x.e)}">copiar</button>`:''}</td></tr>`}).join('')}</table></div>`;}
+  return `<section class="card"><div class="tt"><div><small>TÍTULO · ${esc(s.plat)}</small><h2>${esc(s.title||'(sem título)')}</h2></div><button data-t="${esc(s.title||'')}">📋 Copiar título</button></div>${body}</section>`;}).join('');
+ const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cenários QA exportados</title><style>body{font:14px Segoe UI,Arial;background:#f4f6fa;margin:0;padding:20px;color:#1d2433}.card{background:#fff;border:1px solid #d9dee8;border-radius:8px;padding:14px;margin:0 auto 16px;max-width:1000px}.tt{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#eaf1ff;padding:8px 12px;border-radius:6px}.tt h2{margin:0;font-size:16px}.bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #d9dee8;padding:6px 8px;vertical-align:top;white-space:pre-wrap;text-align:left}th{background:#eef2f9}button{border:1px solid #0b5cff;background:#0b5cff;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}button.s{background:#fff;color:#0b5cff;padding:1px 6px;font-size:11px;margin-top:4px}button.ok{background:#12a150;border-color:#12a150;color:#fff}</style></head><body><h1>Cenários QA – ${new Date().toLocaleString('pt-BR')}</h1>${cards}<scr`+`ipt>document.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;var t=b.getAttribute('data-t');var done=function(){var o=b.textContent;b.classList.add('ok');b.textContent='✔ Copiado';setTimeout(function(){b.classList.remove('ok');b.textContent=o},1200)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){f(t);done()})}else{f(t);done()}});function f(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}</scr`+`ipt></body></html>`;
+ dl('cenarios-qa-'+new Date().toISOString().slice(0,10)+'.html',html,'text/html');}
+
+novo();renderLista();
+</script>
+</body>
+</html>

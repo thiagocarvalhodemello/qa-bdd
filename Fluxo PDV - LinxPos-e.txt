@@ -1,0 +1,329 @@
+
+##### FLUXO PDV #################################
+
+- Acesso o Tela de Vendas do LinxPOS-e
+- Seleciono um **Operador de Vendas**
+- Insiro a __senha(pin)__ e confirmo em {OK}blue
+
+_________________________________________________________
+
+##### FLUXO SELEÇÃO VENDEDOR #################################
+
+- SELECIONO UM VENDEDOR DA LISTA EXIBIDA
+- CLICO EM OK PARA CONFIRMAR
+
+###### FLUXO ANULA VENDAS: INCIO ###############################
+
+- No menu lateral clico no Botão {Tickets, PVs e DAVs(F4)}blue
+________________________________________________________
+
+- Seleciono a opção **Ticket**
+- Na lista seleciono venda e clico em {Ok}blue
+- No menu lateral clico no Botão __cancelar__(F7)
+- ? Exibe a mensagem **Deseja realmente cancelar essa venda?**
+- Clico em __SIM__ para {confirmar}red
+- Seleciono o {Motivo}red e clico em __SIM__ 
+- ? Exibe a mensagem A nota fiscal de saída nº xxx foi cancelada.
+
+###### FLUXO ANULA VENDAS: FIM ###############################
+________________________________________________________
+
+###### FLUXO RESGATE VENDAS: INCIO ###############################
+
+- Seleciono a opção **Pré-Vendas**
+- Na lista seleciono venda e clico em {Ok}blue
+- ? O pedido é inserido no carrinho de compras
+________________________________________________________
+
+- Seleciono a opção **Orçamentos**
+- Na lista seleciono venda e clico em {Ok}blue
+- ? O pedido é inserido no carrinho de compras
+_________________________________________________________
+
+- Seleciono a opção **Orçamentos OMS**
+- Na lista seleciono venda e clico em {Ok}blue
+- ? Exibe a mensagem **Você deseja efetivar o pedido abaixo?**
+- Clico em __SIM__ para {confirmar}red
+- ? O pedido é inserido no carrinho de compras
+
+###### FLUXO RESGATE VENDAS: FIM ###############################
+_________________________________________________________
+
+#### FLUXO IDENTIFICAÇÃO CLIENTE:##################
+- Insiro o __Documento__ do {Cliente}red no campo **Cód/CPF**
+- ? Clico em **Enter** para Buscar o cacastro no sistema
+_________________________________________________________
+
+###### FLUXO DEVOLUCÃO: ###############################
+- Clico no Botão de {Troca}blue
+- Seleciono a opção *Cód/CPF*, 
+*Documento*, *Ticket presente*, *Compra Online*, *Compra não identificada*                          
+- ? E __leio__ a etiqueta no campo __Produto__                    
+- ou __digito__ o SKU no campo __Produto__
+- ? Clico em {Buscar}blue
+- Escolho o Item clicando na caixa de seleção
+- e clico em {Continuar}blue para enviar ao carrinho  
+- Clico em {Pagamento(F3)}blue para avançar                         
+- ? Seleciono {Vale Omni}blue               
+- clico em {Finalizar(F2)}green                             
+- É emitido um cupom de troca
+- ? Não deve exibir a opção de gerar NFE               
+- ? A venda é finalizada com sucesso           
+________________________________________________________ 
+
+###### FLUXO SHOWROOMING: ###############################
+- Clico no **botão** Showrooming {Carrinho de compras}green
+- ? Abre o modal do Showrooming 
+- Seleciono um __endereço__ para entrega, e clico {->}red para avançar
+- Leio ou insiro um item no campo **Produto**
+- *Clico* {->}red para avançar
+- seleciono uma modalidade de entrega *(PAC, STD, SEDEX, SCH, NORMAL)*
+- *clico* {->}red para avançar, clico em __Sim__ e __Finalizar__
+- ? Então é criado o pedido showrooming, clico em __OK__ para confirmar
+__________________________________________
+_______________
+###FLUXO TICKET PRESENTE:#########################    
+- Clico no **botão** {Ticket Presente}green			 
+_________________________________________________________
+__________________________________________________
+
+### FLUXO PRODUTO:################################       
+- Leio ou insiro o SKU no **campo** {ProdutoF10}green
+- ? O item é adicionado ao {carrinho}blue                
+_________________________________________________________
+
+### FLUXO ATIVAÇÃO GIFTCARD:################################       
+- ? Clico no botão de __**Gift Card**__
+- ? Abre Modal de dados do **Gift Card**
+- Seleciono __adicionar **Gift card**__
+- Insiro o __numero do cartão__ e __Senha__
+- Valor __a carregar o cartão__
+- Clico em {Adicionar}blue
+- ? É adicionado o __Giftcard__ ao carrinho de compras
+_________________________________________________________
+
+######## FLUXO CARRINHO #############################
+
+### FLUXO DESCONTO VENDA:########################     
+- Clico no botão {Desconto}blue                       
+- ? Insiro o valor do **Desconto/Acréscimo**          
+- Seleciono o __Motivo de desconto__                  
+- Clico em {Aplicar desconto}blue                     
+- Seleciono a **Gerente**                             
+- Insiro a __senha(pin)__ da gerente                  
+- Clico {Confirmar}blue                               
+- ? Exibe o desconto da venda                         
+_________________________________________________________
+
+###FLUXO DESCONTO ITEM:#########################      
+- Clico **+** para expandir detalhes do produto       
+- Arrasto o item para esquerda para exibir as opções  
+- clico no **$**                                      
+- ? Insiro o valor do **Desconto/Acréscimo**          
+- Seleciono o __Motivo de desconto__                  
+- Clico em {Aplicar desconto}blue                     
+- Seleciono a **Gerente**                             
+- Insiro a __senha(pin)__ da gerente                  
+- Clico {Confirmar}blue                               
+- ? Exibe o desconto do item no produto               
+_________________________________________________________
+######## FLUXO AVANÇAR PARAGAMENTO #########
+- ? Clico no botão {Pagamento(F3)}blue                      
+______________________________________________________
+
+######## FLUXO MENSAGEM VINCULAR CLIENT EMISSÂO NFC-e #########
+- ? Exibe mensagem {Valor ... é obrigatório vincular cliente!}
+													  
+_###### FLUXO DESCONTO CASHBACK: ####################_
+|- ? Exibe {Desconto aplicado com sucesso.}green|
+_________________________________________________________
+
+###### FLUXO PAGAMENTO: INCIO ########################
+
+###### ASSISTENTE DE PAGAMENTO: ########################
+- ? Seleciono a Opção __**Assistente de Pagamento**__ 
+- Clico em {Finalizar(F2)}blue
+- ? Abre Modal **Assistente de Pagamento**
+- Insiro o __valor a pagar__ Referente ao **Saldo a Pagar**
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Dinheiro}blue
+- Insiro valor entregue ao operardor para recalculo de troco
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Cartão Crédito}blue
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Cartão Débito}blue
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Cartão Crédito POS}blue
+- No menu lateral clico em Incluir(F4)
+- Seleciono tipo de pagamento respectivo
+- Seleciono administradora do cartão
+- ? Insiro o NSU, Nº Aprov cartão
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Cartão Débito POS}blue
+- No menu lateral clico em Incluir(F4)
+- Seleciono tipo de pagamento respectivo
+- Seleciono administradora do cartão
+- ? Insiro o NSU, Nº Aprov cartão
+_________________________________________________________
+- ? Seleciono a Forma de Pagamento {Pix}blue
+_________________________________________________________
+- Clico em __**Continuar(F2)**__
+_________________________________________________________
+
+###### DINHEIRO: ########################
+- ? Seleciono a forma de pagamento __**Dinheiro**__ 
+- Insiro o __valor pago__ pelo cliente
+_________________________________________________________
+
+###### DEBITO TEF:INICIO########################
+- ? Seleciono a forma de pagamento __**Cartão Débito TEF**__ 
+- ? Clico em {Finalizar(F2)}blue para finalizar a venda
+- ? E comunica o servidor Sitef
+- ? Exibe mensagem no pinpad {Aproxime,Insira ou passe o cartão na leitora}red
+- ? Exibe mensagem {Débito selecionado}blue
+- Digite a senha no Pinpad fixo
+- ? Exibe mensagem {Retire o cartão da leitora}blue
+- ? Exibe mensagem {Transação concluida!}green
+###### DEBITO TEF: FIM ########################
+_________________________________________________________
+
+###### FLUXO CREDITO TEF: INICIO ########################
+- ? Seleciono a forma de pagamento __**Cartão Crédito TEF**__ 
+- ? Clico em {Finalizar(F2)}blue para finalizar a venda
+- ? E comunica o servidor Sitef
+- Seleciona o tipo de cartão {Magnetico/Chip}blue
+- Seleciono **Á vista, Parcelado Loja, Parcelado ADM** 
+_________________________________________________________
+####### FLUXO PARCELAMENTO ###############################   
+- ? insiro numero de parcelas                          
+- Clico {Confirmar}blue                                
+_________________________________________________________
+
+- ? Exibe mensagem pinpad {Aproxime,Insira ou passe o cartão na leitora}red
+- ? Exibe mensagem {Crédito selecionado}blue
+- Digite a senha no Pinpad fixo
+- ? Exibe mensagem {Retire o cartão da leitora}blue
+- ? Exibe mensagem {Transação concluida!}green
+
+###### FLUXO CREDITO TEF: FIM ########################
+_________________________________________________________
+
+###### FLUXO POS: INICIO ########################
+# IA criar uma Escolha de um dos fluxos
+- ? Seleciono a forma de pagamento __**Cartão Débito POS**__ 
+- No menu lateral clico em Incluir(F4)
+- Seleciono tipo de pagamento respectivo
+- Seleciono administradora do cartão
+- ? Insiro o NSU, Nº Aprov cartão
+
+_________________________________________________________
+# IA criar uma Escolha de um dos fluxos
+- ? Seleciono a forma de pagamento __**Cartão Crédito POS**__
+- No menu lateral clico em Incluir(F4)
+- Seleciono tipo de pagamento respectivo
+- Seleciono administradora do cartão
+- ? Insiro o NSU, Nº Aprov cartão
+
+###### FLUXO POS: FIM ########################
+
+_________________________________________________________
+
+###### FLUXO PIX: ########################
+- ? Seleciono a forma de pagamento __**Pix**__
+- ? Clico em {Finalizar(F2)}blue para finalizar a venda
+- ? Exibe o **QRcode** para leitura 
+- Faço a leitura do Qr exibido
+- ? Exibe mensagem de __Pagamento confirmado!__ 
+________________________________________________________
+
+###### FLUXO GIFTCARD: ########################             
+- ? Clico no botão de __**Gift Card**__
+- ? Abre Modal de dados do **Gift Card**
+- Seleciono __adicionar **Gift card**__
+- Insiro o __numero do cartão__ e __Senha__
+- Clico em {Confirmar}blue
+- ? Clico em {Finalizar(F2)}blue para finalizar a venda
+_________________________________________________________
+
+###### FLUXO VALE-TROCA: ######################## 
+- ? Clico no botão de __**Vale Troca**__
+- ? Abre Modal com lista de todos **Vales ativos**
+- Seleciono um valor de **Vale troca**
+- Insiro o valor a resgatar
+- Clico em {Ok}blue
+
+###### FLUXO CCR: ######################## 
+- ? Clico no botão de __**CCR**__
+- ? Abre Modal com lista de todos **Vales ativos**
+- Seleciono um valor de **Vale troca**
+- Insiro o valor a resgatar
+- Clico em {Ok}blue
+
+###### FLUXO BRAVO: Inicio ######################## 
+- Clico no botão de __**Cartão Bravo**__
+- ? Abre Modal como cliente deseja autoriza?
+______________________________________
+
+# IA criar uma Escolha de um dos fluxos
+# Fluxo cartão no pinpad:
+- Clico no canal **Cartão no Pinpad**
+- Insiro o Cartão Pismo no pinpad
+- Retiro o Cartão Pismo no pinpad
+- Clico em {Continuar}green
+- ? informo o valor a Pagar
+- Clico em {Continuar}green para condições de pagamento
+# IA criar uma Escolha de um dos fluxos
+- ? Clico no botão {Fatura}blue ou {Carnê}blue
+- ? Seleciono a simulação de __parcelamento__
+- ? é exibido o desmonstrativo, valor e juros **conforme as escolhas**
+- Clico em {Continuar}green
+- ? é exibido a **Revisão** e deve refletir as escolhidas feitas!
+- Clico em {Iniciar Pagamento}green
+- Insiro o Cartão Pismo no pinpad
+- Retiro o Cartão Pismo no pinpad
+- ? Digito a __Senha__ do cartão
+- ? é exibido a mensagem {Pagamento autorizado com sucesso!}green
+- Clico em {Fechar}red
+ _________________________________________________________
+# Fluxo QR Code no App renner
+- Clico no canal **QR Code no App Renner**
+- Digito CPF do cliente no Pinpad
+- ? informo o valor a Pagar
+- Clico em {Continuar}green para condições de pagamento
+# IA criar uma Escolha de um dos fluxos
+- ? Clico no botão {Fatura}blue ou {Carnê}blue
+- ? Seleciono a simulação de __parcelamento__
+- ? é exibido o desmonstrativo, valor e juros **conforme as escolhas**
+- Clico em {Continuar}green
+- ? é exibido a **Revisão** e deve refletir as escolhidas feitas!
+- Clico em {Iniciar Pagamento}green
+- Então é gerado QRcode do App Renner
+- ? faço a leitura do QRpelo pelo App Renner 
+- ? é exibido a mensagem {Pagamento autorizado com sucesso!}green
+- Clico em {Fechar}red
+
+###### FLUXO BRAVO: Fim ######################## _____________________________________________________
+
+###### FLUXO PAGAMENTO: FIM ########################
+
+
+##### FLUXO MENSAGEM CASHBACK recalculado INICIO ##########################
+- ? Desconto Cashback recalculado. por favor confime os valores
+- Clico em {Ok}blue
+##### FLUXO MENSAGEM CASHBACK recalculado FIM ##########################
+
+##### FLUXO MENSAGEM CASHBACK pontos emitido INICIO ##########################
+- ? É exibido a mensagem {pontos emitido com sucesso!}green
+##### FLUXO MENSAGEM CASHBACK pontos emitido FIM ##########################
+_________________________________________________________
+
+#### Fluxo Finalizar Venda INCIO ##########################
+- ? Clico em {Finalizar(F2)}blue para finalizar a venda
+- ? É exibido a mensagem {Transmitindo para Sefaz!}green
+- ? A nota fiscal é emitido com sucesso
+#### Fluxo Finalizar Venda INCIO ##########################
+
+
+
+
+
