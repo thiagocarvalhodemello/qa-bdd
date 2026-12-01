@@ -210,15 +210,16 @@ function compile(s){const out=[];
 function isVal(a){return a.type==='E'||a.opt;}
 function stepRows(list){return list.map(a=>({d:isVal(a)?'':a.text,e:isVal(a)?a.text:'',v:isVal(a)}));}
 function stepsText(s,list){return list.map(a=>'- '+(isVal(a)?'? ':'')+a.text).join('\n');}
-function bddText(s,list){const L=['# language: pt','Funcionalidade: '+(s.feature||s.title||'<feature>'),'','  Cenário: '+(s.title||'<título>')];
- if(s.pre&&s.pre.trim()){s.pre.trim().split('\n').forEach((l,i)=>L.push('    '+(i?'E ':'Dado ')+l.trim()));}
+function bddSteps(s,list){const L=[];
+ if(s.pre&&s.pre.trim()){s.pre.trim().split('\n').forEach((l,i)=>L.push((i?'E ':'Dado ')+l.trim()));}
  let prev=(s.pre&&s.pre.trim())?'G':'';
  list.forEach(a=>{let kw;
   if(a.type==='E'){kw=prev==='T'?'E':'Então';prev='T';}
   else if(a.cat==='given'&&(prev===''||prev==='G')){kw=prev==='G'?'E':'Dado';prev='G';}
   else{kw=prev==='W'?'E':'Quando';prev='W';}
-  L.push('    '+kw+' '+a.text);});
+  L.push(kw+' '+a.text);});
  return L.join('\n');}
+function bddText(s,list){const st=bddSteps(s,list);return ['# language: pt','Funcionalidade: '+(s.feature||s.title||'<feature>'),'','  Cenário: '+(s.title||'<título>'),...(st?st.split('\n').map(l=>'    '+l):[])].join('\n');}
 function tsv(rows){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';return ['Step Name\tDescription\tExpected Result',...rows.map((r,i)=>q('Passo '+String(i+1).padStart(2,'0'))+'\t'+q(r.d)+'\t'+q(r.e))].join('\n');}
 
 /* ============ RENDER ============ */
@@ -234,7 +235,7 @@ function usedKeys(){const k=new Set();cur.blocks.forEach(b=>{if(b.custom){(b.tex
 function renderCampos(){const ks=usedKeys();$('campos').innerHTML=ks.length?ks.map(k=>`<label>${esc(FIELDS[k]||k)} <span class="hint">{{${k}}}</span></label><input value="${esc(cur.data[k]||'')}" oninput="setData('${k}',this.value)">`).join(''):'<span class="hint">Adicione fluxos para ver os campos.</span>';}
 function preview(){const s=cur;const list=compile(s);$('pvTit').textContent=s.title||'(sem título)';
  if(!list.length){$('prev').innerHTML='<span class="hint">Sem passos.</span>';return;}
- if(s.mode==='BDD'){const t=bddText(s,list);$('prev').innerHTML=`<button class="s p" onclick="cp(this.nextElementSibling.textContent)">Copiar BDD</button><pre>${esc(t)}</pre>`;}
+ if(s.mode==='BDD'){const t=bddSteps(s,list);window._bdd=t;window._feat=s.feature?s.feature.trim():'';const ft=window._feat?`<div class="tit" style="margin:6px 0;background:#f8fafc;border-color:var(--bd)"><span style="flex:1"><b>Funcionalidade:</b> ${esc(window._feat)}</span><button class="s" onclick="cp(window._feat)">Copiar feature</button></div>`:'';$('prev').innerHTML=`${ft}<button class="s p" onclick="cp(window._bdd)">Copiar BDD</button><pre>${esc(t)}</pre>`;}
  else{const r=stepRows(list);window._rows=r;window._txt=stepsText(s,list);$('prev').innerHTML=`<button class="s p" onclick="cp(tsv(window._rows))">Copiar tabela</button> <button class="s p" onclick="cp(window._txt)">Copiar texto (- passo / - ? validação)</button><table class="t"><tr><th>Step Name</th><th>Description</th><th>Expected Result (validação ?)</th></tr>${r.map((x,i)=>`<tr><td>Passo ${String(i+1).padStart(2,'0')}</td><td>${esc(x.d)}</td><td>${esc(x.e)}</td></tr>`).join('')}</table>`;}}
 function renderLista(){$('lista').innerHTML=DB.map(s=>`<div class="sc ${cur&&cur.id===s.id?'on':''}" onclick="abrir(${s.id})"><span>${esc(s.title||'(sem título)')}<br><span class="hint">${s.plat} · ${s.mode}</span></span><button class="s" onclick="event.stopPropagation();del(${s.id})">✕</button></div>`).join('')||'<span class="hint">Nenhum.</span>';}
 function salvar(){upd();const i=DB.findIndex(x=>x.id===cur.id);if(i>=0)DB[i]=JSON.parse(JSON.stringify(cur));else DB.push(JSON.parse(JSON.stringify(cur)));localStorage.setItem(KEY,JSON.stringify(DB));renderLista();}
@@ -247,9 +248,10 @@ function dl(name,txt,type){const a=document.createElement('a');a.href=URL.create
 /* ============ EXPORTAR HTML ============ */
 function exportarHTML(){upd();const all=DB.some(x=>x.id===cur.id)?DB:[...DB,cur];
  const cards=all.map(s=>{const list=compile(s);let body;
-  if(s.mode==='BDD'){const t=bddText(s,list);body=`<div class="sec"><div class="bar"><b>BDD</b><button data-t="${esc(t)}">📋 Copiar BDD</button></div><pre>${esc(t)}</pre></div>`;}
+  if(s.mode==='BDD'){const t=bddSteps(s,list);body=`<div class="sec"><div class="bar"><b>BDD</b><button data-t="${esc(t)}">📋 Copiar BDD</button></div><pre>${esc(t)}</pre></div>`;}
   else{const r=stepRows(list);const T=tsv(r);const TX=stepsText(s,list);body=`<div class="sec"><div class="bar"><b>STEP BY STEP</b><span><button data-t="${esc(T)}">📋 Copiar tabela</button> <button data-t="${esc(TX)}">📋 Copiar texto (- / - ?)</button></span></div><table><tr><th>Step Name</th><th>Description</th><th>Expected Result</th></tr>${r.map((x,i)=>{const n='Passo '+String(i+1).padStart(2,'0');return `<tr><td>${n}</td><td>${esc(x.d)}${x.d?`<br><button class="s" data-t="${esc(x.d)}">copiar</button>`:''}</td><td>${esc(x.e)}${x.e?`<br><button class="s" data-t="${esc(x.e)}">copiar</button>`:''}</td></tr>`}).join('')}</table></div>`;}
-  return `<section class="card"><div class="tt"><div><small>TÍTULO · ${esc(s.plat)}</small><h2>${esc(s.title||'(sem título)')}</h2></div><button data-t="${esc(s.title||'')}">📋 Copiar título</button></div>${body}</section>`;}).join('');
+  const ft=s.feature&&s.feature.trim()?`<div style="margin-top:4px;font-size:12px;color:#475569"><b>Funcionalidade:</b> ${esc(s.feature.trim())}</div>`:'';
+  return `<section class="card"><div class="tt"><div><small>TÍTULO · ${esc(s.plat)}</small><h2>${esc(s.title||'(sem título)')}</h2>${ft}</div><button data-t="${esc(s.title||'')}">📋 Copiar título</button></div>${body}</section>`;}).join('');
  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cenários QA exportados</title><style>body{font:14px Segoe UI,Arial;background:#f4f6fa;margin:0;padding:20px;color:#1d2433}.card{background:#fff;border:1px solid #d9dee8;border-radius:8px;padding:14px;margin:0 auto 16px;max-width:1000px}.tt{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#eaf1ff;padding:8px 12px;border-radius:6px}.tt h2{margin:0;font-size:16px}.bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #d9dee8;padding:6px 8px;vertical-align:top;white-space:pre-wrap;text-align:left}th{background:#eef2f9}button{border:1px solid #0b5cff;background:#0b5cff;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}button.s{background:#fff;color:#0b5cff;padding:1px 6px;font-size:11px;margin-top:4px}button.ok{background:#12a150;border-color:#12a150;color:#fff}</style></head><body><h1>Cenários QA – ${new Date().toLocaleString('pt-BR')}</h1>${cards}<scr`+`ipt>document.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;var t=b.getAttribute('data-t');var done=function(){var o=b.textContent;b.classList.add('ok');b.textContent='✔ Copiado';setTimeout(function(){b.classList.remove('ok');b.textContent=o},1200)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){f(t);done()})}else{f(t);done()}});function f(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}</scr`+`ipt></body></html>`;
  dl('cenarios-qa-'+new Date().toISOString().slice(0,10)+'.html',html,'text/html');}
 
