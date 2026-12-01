@@ -414,7 +414,6 @@
       F('m_cancres', 'Mobile', 'Resultado do Cancelamento', ['=Exibe mensagem "Vale troca estornado"', '=Exibe mensagem "Givex estornado"', '=O atendimento muda para Background Vermelho', '=Exibe mensagem "Cancelado"'])
     ];
     const PGER = ['Seleciono a Gerente "{{gerente}}"', 'Insiro a senha (PIN) da gerente', 'Clico em "Confirmar"'];
-    const POSTAIL = ['No menu lateral clico em "Incluir (F4)"', 'Seleciono o tipo de pagamento "{{tipoPgtoPOS}}"', 'Seleciono a administradora do cartão "{{adm}}"', '?Insiro o NSU {{nsu}} e o Nº de aprovação {{aprov}}', '?Clico em "Finalizar (F2)" para finalizar a venda'];
     const POSTAIL = ['No menu lateral clico em "Incluir (F4)"', 'Seleciono o tipo de pagamento "{{tipoPgtoPOS}}"', 'Seleciono a administradora do cartão "{{adm}}"', '?Insiro o NSU {{nsu}} e o Nº de aprovação {{aprov}}'];
     const BRAVO_MID = [{ sel: 'Condição (Fatura / Carnê)', opts: [{ n: 'Fatura', s: ['?Clico no botão "Fatura"'] }, { n: 'Carnê', s: ['?Clico no botão "Carnê"'] }] }, '?Seleciono a simulação de parcelamento {{parcelas}}x', '=É exibido o demonstrativo, valor e juros conforme as escolhas', 'Clico em "Continuar"', '=É exibida a Revisão e deve refletir as escolhas feitas', 'Clico em "Iniciar Pagamento"'];
     const TICKMENU = 'No menu lateral clico em "Tickets, PVs e DAVs (F4)"';
@@ -428,7 +427,6 @@
           { n: 'Orçamentos', s: ['Seleciono a opção "Orçamentos"', 'Na lista seleciono a venda {{pedido}} e clico em "Ok"', '=O pedido é inserido no carrinho de compras'] },
           { n: 'Orçamentos OMS', s: ['Seleciono a opção "Orçamentos OMS"', 'Na lista seleciono a venda {{pedido}} e clico em "Ok"', '=Exibe a mensagem "Você deseja efetivar o pedido abaixo?"', 'Clico em "SIM" para confirmar', '=O pedido é inserido no carrinho de compras'] }]
       }]),
-      F('p_cli', 'PDV', 'Identificação do Cliente', ['Insiro o documento do cliente {{cpf}} no campo Cód/CPF', '?Clico em "Enter" para buscar o cadastro no sistema']),
       F('p_cli', 'PDV', 'Identificação do Cliente ⇄', ['Insiro o documento do Cliente {{tipoCliente}}{{cashbackCli}} {{cpf}} no campo Cód/CPF', '?Clico em "Enter" para buscar o cadastro no sistema'], { mods: [{ k: 'tipoCliente', l: 'Tipo de Cliente', opts: ['Pessoa Física', 'Pessoa Jurídica', 'Colaborador', 'E-commerce', 'Dependente'] }, { k: 'cashbackCli', l: 'Cashback', chk: ' com Cashback' }] }),
       F('p_dev', 'PDV', 'Devolução', ['Clico no botão "Troca"', 'Seleciono a opção de busca "{{tipoBuscaTroca}}" (Cód/CPF, Documento, Ticket presente, Compra Online, Compra não identificada)', '?Leio a etiqueta ou digito o SKU {{sku_dev}} no campo Produto', '?Clico em "Buscar"', 'Escolho o item clicando na caixa de seleção', 'Clico em "Continuar" para enviar ao carrinho', 'Clico em "Pagamento (F3)" para avançar', '?Seleciono "Vale Omni"', 'Clico em "Finalizar (F2)"', '=É emitido um cupom de troca', '=Não deve exibir a opção de gerar NFE', '=A venda é finalizada com sucesso']),
       F('p_show', 'PDV', 'Showrooming (por item)', ['Clico no botão Showrooming "Carrinho de compras"', '=Abre o modal do Showrooming', 'Seleciono o endereço "{{endereco}}" para entrega e clico em "->" para avançar', 'Leio ou insiro o item {{sku}} (qtd {{qtd}}) no campo Produto', 'Clico em "->" para avançar', 'Seleciono a modalidade de entrega "{{frete}}" (PAC, STD, SEDEX, SCH, NORMAL)', 'Clico em "->" para avançar, clico em "Sim" e "Finalizar"', '=É criado o pedido showrooming', 'Clico em "OK" para confirmar'], { repeat: 1 }),
@@ -449,11 +447,9 @@
           { n: 'Cartão Débito POS', s: ['?Seleciono a forma de pagamento "Cartão Débito POS"', ...POSTAIL] },
           { n: 'Pix', s: ['?Seleciono a forma de pagamento "Pix"'] }]
       }, 'Clico em "Continuar (F2)"'], { cat: 'pay' }),
-      F('p_din', 'PDV', 'Pagamento – Dinheiro', ['?Seleciono a forma de pagamento "Dinheiro"', 'Insiro o valor pago pelo cliente {{valorEntregue}}', '?Clico em "Finalizar (F2)" para finalizar a venda'], { cat: 'pay' }),
       F('p_din', 'PDV', 'Pagamento – Dinheiro', ['?Seleciono a forma de pagamento "Dinheiro"', 'Insiro o valor pago pelo cliente {{valorEntregue}}'], { cat: 'pay' }),
       F('p_deb', 'PDV', 'Pagamento – Débito TEF', ['?Seleciono a forma de pagamento "Cartão Débito TEF"', '?Clico em "Finalizar (F2)" para finalizar a venda', '=Comunica-se ao servidor Sitef', '=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"', '=Exibe mensagem "Débito selecionado"', 'Digito a senha no Pinpad fixo', '=Exibe mensagem "Retire o cartão da leitora"', '=Exibe mensagem "Transação concluída!"'], { cat: 'pay' }),
       F('p_cre', 'PDV', 'Pagamento – Crédito TEF ⇄', ['?Seleciono a forma de pagamento "Cartão Crédito TEF"', '?Clico em "Finalizar (F2)" para finalizar a venda', '=Comunica-se ao servidor Sitef', 'Seleciono o tipo de cartão "Magnético/Chip"', 'Seleciono "{{modCredito}}" (À vista / Parcelado Loja / Parcelado ADM)', { sel: 'Parcelamento', opts: [{ n: 'Sem parcelamento (à vista)', s: [] }, { n: 'Com parcelamento', s: ['?Insiro o número de parcelas {{parcelas}}', 'Clico em "Confirmar"'] }] }, '=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"', '=Exibe mensagem "Crédito selecionado"', 'Digito a senha no Pinpad fixo', '=Exibe mensagem "Retire o cartão da leitora"', '=Exibe mensagem "Transação concluída!"'], { cat: 'pay' }),
-      F('p_parc', 'PDV', 'Parcelamento', ['?Insiro o número de parcelas {{parcelas}}', 'Clico em "Confirmar"'], { cat: 'pay' }),
       F('p_parc', 'PDV', 'Parcelamento', ['?Insiro o número de parcelas {{parcelas}}', 'Clico em "Confirmar"', '=Exibe mensagem no pinpad "Aproxime, insira ou passe o cartão na leitora"', '=Exibe mensagem "Crédito selecionado"', 'Digito a senha no Pinpad fixo', '=Exibe mensagem "Retire o cartão da leitora"', '=Exibe mensagem "Transação concluída!"'], { cat: 'pay' }),
       F('p_pos', 'PDV', 'Pagamento – POS ⇄', [{
         sel: 'Tipo POS', opts: [
@@ -469,9 +465,9 @@
           { n: 'Cartão no Pinpad', s: ['Clico no canal "Cartão no Pinpad"', 'Insiro o Cartão Pismo no pinpad', 'Retiro o Cartão Pismo do pinpad', 'Clico em "Continuar"', '?Informo o valor a pagar {{valor}}', 'Clico em "Continuar" para condições de pagamento'] },
           { n: 'QR Code no App Renner', s: ['Clico no canal "QR Code no App Renner"', 'Digito o CPF do cliente {{cpf}} no Pinpad', '?Informo o valor a pagar {{valor}}', 'Clico em "Continuar" para condições de pagamento'] }]
       }, ...BRAVO_MID, {
-        follow: 2, opts: [
-          { n: 'Cartão no Pinpad', s: ['Insiro o Cartão Pismo no pinpad', 'Retiro o Cartão Pismo do pinpad', '?Digito a senha do cartão', '=É exibida a mensagem "Pagamento autorizado com sucesso!"', 'Clico em "Fechar"'] },
-          { n: 'QR Code no App Renner', s: ['=É gerado o QRcode do App Renner', '?Faço a leitura do QR pelo App Renner', '=É exibida a mensagem "Pagamento autorizado com sucesso!"', 'Clico em "Fechar"'] }]
+          follow: 2, opts: [
+            { n: 'Cartão no Pinpad', s: ['Insiro o Cartão Pismo no pinpad', 'Retiro o Cartão Pismo do pinpad', '?Digito a senha do cartão', '=É exibida a mensagem "Pagamento autorizado com sucesso!"', 'Clico em "Fechar"'] },
+            { n: 'QR Code no App Renner', s: ['=É gerado o QRcode do App Renner', '?Faço a leitura do QR pelo App Renner', '=É exibida a mensagem "Pagamento autorizado com sucesso!"', 'Clico em "Fechar"'] }]
         }], { cat: 'pay' }),
       F('p_cbmsg', 'PDV', 'Mensagem Cashback recalculado', ['=Exibe mensagem "Desconto Cashback recalculado. Por favor confirme os valores"', 'Clico em "Ok"']),
       F('p_cbpts', 'PDV', 'Mensagem Cashback pontos emitido', ['=É exibida a mensagem "Pontos emitidos com sucesso!"']),
@@ -491,7 +487,6 @@
     function upd() { const s = cur; s.title = $('titulo').value; s.feature = $('feature').value; s.plat = $('plat').value; s.mode = $('modo').value; s.pre = $('pre').value; preview(); }
     const TOP = ['p_login', 'p_vend', 'p_cli', 'p_prod', 'p_avpg'];
     function pal() { $('pal').innerHTML = FLOWS.filter(f => f.plat === $('plat').value).sort((x, y) => { const i = TOP.indexOf(x.id), j = TOP.indexOf(y.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) }).map(f => `<button onclick="addFlow('${f.id}')">${esc(f.nome)}</button>`).join(''); }
-    function addFlow(id) { const f = flow(id); const hasSel = !!(f && f.steps.some(x => x && x.sel)); cur.blocks.push({ flow: id, off: [], open: hasSel }); render(); }
     function addFlow(id) { const f = flow(id); const hasSel = !!(f && (f.steps.some(x => x && x.sel) || (f.mods && f.mods.length))); cur.blocks.push({ flow: id, off: [], open: hasSel }); render(); }
     function addCustom() { cur.blocks.push({ custom: 1, name: 'Passos livres', text: '' }); render(); }
     function addItem() { cur.items.push({ sku: '', qtd: '1' }); render(); }
@@ -502,12 +497,10 @@
     function items(f, b) { const r = []; f.steps.forEach((x, i) => { if (typeof x === 'string') r.push({ key: i, raw: x }); else { const idx = x.follow !== undefined ? x.follow : i; const p = (b && b.pick && b.pick[idx]) || 0; (x.opts[p]?.s || []).forEach((y, k) => r.push({ key: i + '_' + p + '_' + k, raw: y })); } }); return r; }
     function chk(i, k, v) { const o = cur.blocks[i].off; const p = o.findIndex(x => String(x) === String(k)); if (v && p >= 0) o.splice(p, 1); if (!v && p < 0) o.push(k); preview(); renderCampos(); }
     function pick(i, si, v) { const b = cur.blocks[i]; (b.pick = b.pick || {})[si] = +v; b.open = true; render(); }
-    function pickSummary(f, b) { const ps = f.steps.map((x, si) => x && x.sel ? x.opts[(b && b.pick && b.pick[si]) || 0].n : null).filter(Boolean); return ps.length ? ` <span class="hint">[${esc(ps.join(' · '))}]</span>` : ''; }
     function modVals(f, b) { const v = {}, opt = new Set(); (f.mods || []).forEach(m => { opt.add(m.k); const curVal = b && b.mod ? b.mod[m.k] : undefined; if (m.opts) v[m.k] = curVal !== undefined ? curVal : m.opts[0]; else if (m.chk) v[m.k] = curVal ? m.chk : ''; }); return { v, opt }; }
     function setMod(i, k, v) { const b = cur.blocks[i]; (b.mod = b.mod || {})[k] = v; b.open = true; render(); }
     function pickSummary(f, b) { const ms = (f.mods || []).map(m => { const curVal = b && b.mod ? b.mod[m.k] : undefined; if (m.opts) return curVal !== undefined ? curVal : m.opts[0]; if (m.chk) return curVal ? m.l : null; return null; }).filter(Boolean); const ps = [...ms, ...f.steps.map((x, si) => x && x.sel ? x.opts[(b && b.pick && b.pick[si]) || 0].n : null).filter(Boolean)]; return ps.length ? ` <span class="hint">[${esc(ps.join(' · '))}]</span>` : ''; }
     function stepRow(i, key, raw, b) { const p = parseStep(raw); return `<label class="st ${p.type}"><input type="checkbox" ${isOff(b, key) ? '' : 'checked'} onchange="chk(${i},'${key}',this.checked)"><span><span class="tag ${p.type}">${p.type === 'E' ? 'ESPERADO' : p.opt ? 'VALIDAÇÃO' : 'AÇÃO'}</span> ${esc(p.text)}</span></label>`; }
-    function stepsHtml(f, b, i) { return f.steps.map((x, si) => { if (typeof x === 'string') return stepRow(i, si, x, b); if (x.follow !== undefined) { const p = (b.pick && b.pick[x.follow]) || 0; return (x.opts[p]?.s || []).map((y, k) => stepRow(i, si + '_' + p + '_' + k, y, b)).join(''); } const p = (b.pick && b.pick[si]) || 0; return `<div style="margin:6px 0;padding:4px 6px;background:#fff7e0;border-radius:6px"><b class="hint">⇄ ${esc(x.sel)}:</b> <select style="width:auto" onchange="pick(${i},${si},this.value)">${x.opts.map((o, k) => `<option value="${k}" ${k === p ? 'selected' : ''}>${esc(o.n)}</option>`).join('')}</select></div>` + x.opts[p].s.map((y, k) => stepRow(i, si + '_' + p + '_' + k, y, b)).join(''); }).join(''); }
     function stepsHtml(f, b, i) { const modsHtml = (f.mods && f.mods.length) ? `<div style="margin:6px 0;padding:4px 6px;background:#fff7e0;border-radius:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">${f.mods.map(m => { const curVal = b && b.mod ? b.mod[m.k] : undefined; if (m.opts) { const selVal = curVal !== undefined ? curVal : m.opts[0]; return `<span><b class="hint">⇄ ${esc(m.l)}:</b> <select style="width:auto" onchange="setMod(${i},'${m.k}',this.value)">${m.opts.map(o => `<option value="${esc(o)}" ${o === selVal ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`; } return `<label style="display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--txt);cursor:pointer"><input type="checkbox" style="width:auto;margin:0" ${curVal ? 'checked' : ''} onchange="setMod(${i},'${m.k}',this.checked)"> ${esc(m.l)}</label>`; }).join('')}</div>` : ''; return modsHtml + f.steps.map((x, si) => { if (typeof x === 'string') return stepRow(i, si, x, b); if (x.follow !== undefined) { const p = (b.pick && b.pick[x.follow]) || 0; return (x.opts[p]?.s || []).map((y, k) => stepRow(i, si + '_' + p + '_' + k, y, b)).join(''); } const p = (b.pick && b.pick[si]) || 0; return `<div style="margin:6px 0;padding:4px 6px;background:#fff7e0;border-radius:6px"><b class="hint">⇄ ${esc(x.sel)}:</b> <select style="width:auto" onchange="pick(${i},${si},this.value)">${x.opts.map((o, k) => `<option value="${k}" ${k === p ? 'selected' : ''}>${esc(o.n)}</option>`).join('')}</select></div>` + x.opts[p].s.map((y, k) => stepRow(i, si + '_' + p + '_' + k, y, b)).join(''); }).join(''); }
     function setData(k, v) { cur.data[k] = v; preview(); }
     function setItem(i, k, v) { cur.items[i][k] = v; preview(); }
@@ -517,21 +510,17 @@
     function parseStep(raw) { let t = 'A', opt = false, x = raw; if (x[0] === '=') t = 'E', x = x.slice(1); else if (x[0] === '?') opt = true, x = x.slice(1); return { type: t, opt, text: x }; }
 
     /* ============ COMPILAÇÃO ============ */
-    function sub(t, v) { return t.replace(/\{\{(\w+)\}\}/g, (m, k) => (v[k] !== undefined && String(v[k]).trim() !== '') ? v[k] : '<' + k + '>'); }
     function sub(t, v, opt) { return t.replace(/\{\{(\w+)\}\}/g, (m, k) => (v[k] !== undefined && String(v[k]).trim() !== '') ? v[k] : (opt && opt.has(k) ? '' : '<' + k + '>')); }
     function compile(s) {
       const out = [];
       s.blocks.forEach(b => {
         if (b.custom) { (b.text || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => { const p = parseStep(l); out.push({ ...p, text: sub(p.text, s.data), cat: '' }); }); return; }
-        const f = flow(b.flow); if (!f) return; const base = items(f, b).filter(o => !isOff(b, o.key)).map(o => ({ i: o.key, x: o.raw }));
-        const run = v => base.forEach(o => { const p = parseStep(o.x); out.push({ ...p, text: sub(p.text, v), cat: f.cat || '', raw: o.x }); });
-        if (f.repeat) { s.items.forEach(it => run({ ...s.data, sku: it.sku, qtd: it.qtd })); } else run(s.data);
+        const f = flow(b.flow); if (!f) return; const mv = modVals(f, b); const base = items(f, b).filter(o => !isOff(b, o.key)).map(o => ({ i: o.key, x: o.raw }));
+        const run = v => base.forEach(o => { const p = parseStep(o.x); out.push({ ...p, text: sub(p.text, v, mv.opt), cat: f.cat || '', raw: o.x }); });
+        if (f.repeat) { s.items.forEach(it => run({ ...s.data, ...mv.v, sku: it.sku, qtd: it.qtd })); } else run({ ...s.data, ...mv.v });
       });
-      const f = flow(b.flow); if (!f) return; const mv = modVals(f, b); const base = items(f, b).filter(o => !isOff(b, o.key)).map(o => ({ i: o.key, x: o.raw }));
-      const run = v => base.forEach(o => { const p = parseStep(o.x); out.push({ ...p, text: sub(p.text, v, mv.opt), cat: f.cat || '', raw: o.x }); });
-      if (f.repeat) { s.items.forEach(it => run({ ...s.data, ...mv.v, sku: it.sku, qtd: it.qtd })); } else run({ ...s.data, ...mv.v });
-    });
-    return out;}
+      return out;
+    }
     function isVal(a) { return a.type === 'E' || a.opt; }
     function stepRows(list) { return list.map(a => ({ d: isVal(a) ? '' : a.text, e: isVal(a) ? a.text : '', v: isVal(a) })); }
     function stepsText(s, list) { return list.map(a => '- ' + (isVal(a) ? '? ' : '') + a.text).join('\n'); }
@@ -563,7 +552,6 @@
       $('itens').innerHTML = s.items.map((it, i) => `<div class="row" style="margin-top:4px"><input placeholder="SKU" value="${esc(it.sku)}" oninput="setItem(${i},'sku',this.value)"><div class="row" style="flex:none;gap:2px"><button class="s" onclick="qtd(${i},-1)" title="Diminuir">−</button><input type="number" min="1" step="1" placeholder="Qtd" style="width:64px;text-align:center" value="${esc(it.qtd)}" oninput="setItem(${i},'qtd',this.value)"><button class="s" onclick="qtd(${i},1)" title="Aumentar">+</button></div><button class="s" onclick="delItem(${i})">✕</button></div>`).join('');
       renderCampos(); preview(); renderLista();
     }
-    function usedKeys() { const k = new Set(); cur.blocks.forEach(b => { if (b.custom) { (b.text.match(/\{\{(\w+)\}\}/g) || []).forEach(m => k.add(m.slice(2, -2))); return; } const f = flow(b.flow); if (!f) return; items(f, b).forEach(o => { if (isOff(b, o.key)) return; (o.raw.match(/\{\{(\w+)\}\}/g) || []).forEach(m => k.add(m.slice(2, -2))); }); }); k.delete('sku'); k.delete('qtd'); return [...k]; }
     function usedKeys() { const k = new Set(); cur.blocks.forEach(b => { if (b.custom) { (b.text.match(/\{\{(\w+)\}\}/g) || []).forEach(m => k.add(m.slice(2, -2))); return; } const f = flow(b.flow); if (!f) return; const modKeys = new Set((f.mods || []).map(m => m.k)); items(f, b).forEach(o => { if (isOff(b, o.key)) return; (o.raw.match(/\{\{(\w+)\}\}/g) || []).forEach(m => { const key = m.slice(2, -2); if (!modKeys.has(key)) k.add(key); }); }); }); k.delete('sku'); k.delete('qtd'); return [...k]; }
     function renderCampos() { const ks = usedKeys(); $('campos').innerHTML = ks.length ? ks.map(k => `<label>${esc(FIELDS[k] || k)} <span class="hint">{{${k}}}</span></label><input value="${esc(cur.data[k] || '')}" oninput="setData('${k}',this.value)">`).join('') : '<span class="hint">Adicione fluxos para ver os campos.</span>'; }
     function preview() {
