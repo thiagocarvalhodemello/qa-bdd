@@ -7,13 +7,12 @@
 
 _________________________________________________________
 
-##### FLUXO SELEÇÃO VENDEDOR #################################
-
+##### FLUXO SELEÇÃO VENDEDOR:INICIO #################################
 - SELECIONO UM VENDEDOR DA LISTA EXIBIDA
 - CLICO EM OK PARA CONFIRMAR
+##### FLUXO SELEÇÃO VENDEDOR:FIM #################################
 
 ###### FLUXO ANULA VENDAS: INCIO ###############################
-
 - No menu lateral clico no Botão {Tickets, PVs e DAVs(F4)}blue
 ________________________________________________________
 
@@ -48,10 +47,12 @@ _________________________________________________________
 
 ###### FLUXO RESGATE VENDAS: FIM ###############################
 _________________________________________________________
-
-#### FLUXO IDENTIFICAÇÃO CLIENTE:##################
+IA CRIAR ESCOLHA DE TIPO DE CLIENTE <PESSOA FISICA>, <PESSOA JURIDICA>, <COLABORADOR>,<ECOMMERCE>, <DEPENDENTE> concatenar com {Cliente} e possibilidade de adicionar se é <CASHBACK>
+#### FLUXO IDENTIFICAÇÃO CLIENTE:INICIO ##################
 - Insiro o __Documento__ do {Cliente}red no campo **Cód/CPF**
-- ? Clico em **Enter** para Buscar o cacastro no sistema
+- ? Clico em **Enter** para Buscar o cadastro no sistema
+#### FLUXO IDENTIFICAÇÃO CLIENTE:FIM ##################
+
 _________________________________________________________
 
 ###### FLUXO DEVOLUCÃO: ###############################
@@ -102,7 +103,7 @@ _________________________________________________________
 - ? É adicionado o __Giftcard__ ao carrinho de compras
 _________________________________________________________
 
-######## FLUXO CARRINHO #############################
+######## FLUXO CARRINHO: INICIO #############################
 
 ### FLUXO DESCONTO VENDA:########################     
 - Clico no botão {Desconto}blue                       
@@ -125,7 +126,9 @@ _________________________________________________________
 - Seleciono a **Gerente**                             
 - Insiro a __senha(pin)__ da gerente                  
 - Clico {Confirmar}blue                               
-- ? Exibe o desconto do item no produto               
+- ? Exibe o desconto do item no produto
+
+######## FLUXO CARRINHO: FIM #############################               
 _________________________________________________________
 ######## FLUXO AVANÇAR PARAGAMENTO #########
 - ? Clico no botão {Pagamento(F3)}blue                      
@@ -138,9 +141,9 @@ _###### FLUXO DESCONTO CASHBACK: ####################_
 |- ? Exibe {Desconto aplicado com sucesso.}green|
 _________________________________________________________
 
-###### FLUXO PAGAMENTO: INCIO ########################
+###### FLUXO PAGAMENTO: INICIO ########################
 
-###### ASSISTENTE DE PAGAMENTO: ########################
+###### ASSISTENTE DE PAGAMENTO:INICIO ########################
 - ? Seleciono a Opção __**Assistente de Pagamento**__ 
 - Clico em {Finalizar(F2)}blue
 - ? Abre Modal **Assistente de Pagamento**
@@ -168,14 +171,16 @@ _________________________________________________________
 - ? Seleciono a Forma de Pagamento {Pix}blue
 _________________________________________________________
 - Clico em __**Continuar(F2)**__
+###### ASSISTENTE DE PAGAMENTO:FIM ########################
 _________________________________________________________
 
-###### DINHEIRO: ########################
+###### FLUXO DINHEIRO:INICIO ########################
 - ? Seleciono a forma de pagamento __**Dinheiro**__ 
 - Insiro o __valor pago__ pelo cliente
+###### FLUXO DINHEIRO:Fim ########################
 _________________________________________________________
 
-###### DEBITO TEF:INICIO########################
+###### FLUXO DEBITO TEF:INICIO########################
 - ? Seleciono a forma de pagamento __**Cartão Débito TEF**__ 
 - ? Clico em {Finalizar(F2)}blue para finalizar a venda
 - ? E comunica o servidor Sitef
@@ -184,7 +189,7 @@ _________________________________________________________
 - Digite a senha no Pinpad fixo
 - ? Exibe mensagem {Retire o cartão da leitora}blue
 - ? Exibe mensagem {Transação concluida!}green
-###### DEBITO TEF: FIM ########################
+###### FLUXO DEBITO TEF:FIM ########################
 _________________________________________________________
 
 ###### FLUXO CREDITO TEF: INICIO ########################
@@ -194,7 +199,7 @@ _________________________________________________________
 - Seleciona o tipo de cartão {Magnetico/Chip}blue
 - Seleciono **Á vista, Parcelado Loja, Parcelado ADM** 
 _________________________________________________________
-####### FLUXO PARCELAMENTO ###############################   
+####### FLUXO PARCELAMENTO: INICIO ###############################   
 - ? insiro numero de parcelas                          
 - Clico {Confirmar}blue                                
 _________________________________________________________
@@ -204,6 +209,7 @@ _________________________________________________________
 - Digite a senha no Pinpad fixo
 - ? Exibe mensagem {Retire o cartão da leitora}blue
 - ? Exibe mensagem {Transação concluida!}green
+####### FLUXO PARCELAMENTO: FIM ############################### 
 
 ###### FLUXO CREDITO TEF: FIM ########################
 _________________________________________________________
@@ -228,36 +234,42 @@ _________________________________________________________
 
 _________________________________________________________
 
-###### FLUXO PIX: ########################
+###### FLUXO PIX: INICIO ########################
 - ? Seleciono a forma de pagamento __**Pix**__
 - ? Clico em {Finalizar(F2)}blue para finalizar a venda
 - ? Exibe o **QRcode** para leitura 
 - Faço a leitura do Qr exibido
 - ? Exibe mensagem de __Pagamento confirmado!__ 
+
+###### FLUXO PIX:FIM ########################
 ________________________________________________________
 
-###### FLUXO GIFTCARD: ########################             
+###### FLUXO GIFTCARD:INICIO ########################             
 - ? Clico no botão de __**Gift Card**__
 - ? Abre Modal de dados do **Gift Card**
 - Seleciono __adicionar **Gift card**__
 - Insiro o __numero do cartão__ e __Senha__
 - Clico em {Confirmar}blue
 - ? Clico em {Finalizar(F2)}blue para finalizar a venda
+
+###### FLUXO GIFTCARD:FIM ########################       
 _________________________________________________________
 
-###### FLUXO VALE-TROCA: ######################## 
+###### FLUXO VALE-TROCA:INICIO ########################
 - ? Clico no botão de __**Vale Troca**__
 - ? Abre Modal com lista de todos **Vales ativos**
 - Seleciono um valor de **Vale troca**
 - Insiro o valor a resgatar
 - Clico em {Ok}blue
+###### FLUXO VALE-TROCA:FIM ########################
 
-###### FLUXO CCR: ######################## 
+###### FLUXO CCR: INICIO ######################## 
 - ? Clico no botão de __**CCR**__
 - ? Abre Modal com lista de todos **Vales ativos**
 - Seleciono um valor de **Vale troca**
 - Insiro o valor a resgatar
 - Clico em {Ok}blue
+###### FLUXO CCR: FIM ######################## 
 
 ###### FLUXO BRAVO: Inicio ######################## 
 - Clico no botão de __**Cartão Bravo**__
@@ -306,18 +318,17 @@ ______________________________________
 
 ###### FLUXO PAGAMENTO: FIM ########################
 
-
-##### FLUXO MENSAGEM CASHBACK recalculado INICIO ##########################
+##### FLUXO MENSAGEM CASHBACK recalculado: INICIO ##########################
 - ? Desconto Cashback recalculado. por favor confime os valores
 - Clico em {Ok}blue
-##### FLUXO MENSAGEM CASHBACK recalculado FIM ##########################
+##### FLUXO MENSAGEM CASHBACK recalculado: FIM ##########################
 
-##### FLUXO MENSAGEM CASHBACK pontos emitido INICIO ##########################
+##### FLUXO MENSAGEM CASHBACK pontos emitido: INICIO ##########################
 - ? É exibido a mensagem {pontos emitido com sucesso!}green
-##### FLUXO MENSAGEM CASHBACK pontos emitido FIM ##########################
+##### FLUXO MENSAGEM CASHBACK pontos emitido: FIM ##########################
 _________________________________________________________
 
-#### Fluxo Finalizar Venda INCIO ##########################
+#### Fluxo Finalizar Venda: INCIO ##########################
 - ? Clico em {Finalizar(F2)}blue para finalizar a venda
 - ? É exibido a mensagem {Transmitindo para Sefaz!}green
 - ? A nota fiscal é emitido com sucesso
